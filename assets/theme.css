@@ -304,6 +304,20 @@ button, input, select, textarea {
   max-width: 165px;
 }
 
+.footer-logo-link {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.footer-logo-img {
+  display: block;
+  height: auto;
+  width: auto;
+  max-height: 56px;
+  max-width: 220px;
+  object-fit: contain;
+}
+
 .brand-logo-text {
   font-family: var(--font-serif);
   font-size: 30px;

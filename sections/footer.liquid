@@ -41,8 +41,14 @@
     <div class="footer-grid">
       <!-- Col 1: Brand Info -->
       <div>
-        <div style="font-family: var(--font-serif); font-size: 26px; color: #FFF; letter-spacing: 0.05em; margin-bottom: 6px;">Illume &amp; Co</div>
-        <div style="font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 18px;">The Art of Illumination</div>
+        {%- if section.settings.logo != blank -%}
+          <a href="/" class="footer-logo-link" aria-label="{{ shop.name }}">
+            {{ section.settings.logo | image_url: width: 440 | image_tag: alt: shop.name, class: 'footer-logo-img', loading: 'lazy' }}
+          </a>
+        {%- else -%}
+          <div style="font-family: var(--font-serif); font-size: 26px; color: #FFF; letter-spacing: 0.05em; margin-bottom: 6px;">Illume &amp; Co</div>
+          <div style="font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 18px;">The Art of Illumination</div>
+        {%- endif -%}
         <p style="font-size: 13.5px; line-height: 1.7; color: #AAA; max-width: 320px;">
           Curated decorative and commercial lighting designed to bring warmth, architectural character, and timeless distinction to homes and commercial spaces.
         </p>
@@ -117,6 +123,12 @@
 {% schema %}
 {
   "name": "Luxury Footer",
-  "settings": []
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Custom Footer Logo"
+    }
+  ]
 }
 {% endschema %}
