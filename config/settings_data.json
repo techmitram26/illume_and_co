@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "color_primary": "#B69A70",
@@ -16,6 +25,26 @@
     "instagram_handle": "@illumeandcopune",
     "enable_pincode_checker": true,
     "free_shipping_threshold": "5000",
-    "enable_whatsapp_floating": true
+    "enable_whatsapp_floating": true,
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "message_shipping": "Insured Fragile Delivery Across India • Free on Orders Over ₹5,000",
+          "message_showroom": "Visit Our Pune Showroom: 354 Budhwar Peth"
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo": "shopify://shop_images/ILLUME-4_full-logo_antique-brass.svg"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "content_for_index": []
   }
 }

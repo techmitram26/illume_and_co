@@ -110,8 +110,12 @@
 
     <!-- Brand Logo -->
     <a href="/" class="logo-wrapper">
-      <span class="brand-logo-text">Illume &amp; Co</span>
-      <span class="brand-logo-sub">The Art of Illumination</span>
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, class: 'brand-logo-img', loading: 'eager' }}
+      {%- else -%}
+        <span class="brand-logo-text">Illume &amp; Co</span>
+        <span class="brand-logo-sub">The Art of Illumination</span>
+      {%- endif -%}
     </a>
 
     <!-- Main Navigation with Mega-Menu -->
@@ -260,8 +264,12 @@
 <aside class="mobile-nav-drawer" aria-label="Mobile Navigation">
     <div class="mobile-nav-header">
       <div class="logo-wrapper">
-        <span class="brand-logo-text" style="font-size: 20px;">Illume &amp; Co</span>
-        <span class="brand-logo-sub" style="font-size: 7.5px;">The Art of Illumination &bull; Pune</span>
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 320 | image_tag: alt: shop.name, class: 'brand-logo-img mobile-drawer-logo-img', loading: 'lazy' }}
+        {%- else -%}
+          <span class="brand-logo-text" style="font-size: 20px;">Illume &amp; Co</span>
+          <span class="brand-logo-sub" style="font-size: 7.5px;">The Art of Illumination &bull; Pune</span>
+        {%- endif -%}
       </div>
       <button type="button" class="mobile-nav-close" data-mobile-menu-close aria-label="Close Navigation">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>

@@ -287,6 +287,21 @@ button, input, select, textarea {
 .logo-wrapper {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+}
+
+.brand-logo-img {
+  display: block;
+  height: auto;
+  width: auto;
+  max-height: 48px;
+  max-width: 210px;
+  object-fit: contain;
+}
+
+.mobile-drawer-logo-img {
+  max-height: 36px;
+  max-width: 165px;
 }
 
 .brand-logo-text {
@@ -3290,6 +3305,10 @@ html, body {
     grid-template-columns: 1fr !important;
     gap: 12px !important;
     margin-bottom: 12px !important;
+  }
+  .brand-logo-img {
+    max-height: 36px !important;
+    max-width: 150px !important;
   }
   .brand-logo-text {
     font-size: 22px !important;
