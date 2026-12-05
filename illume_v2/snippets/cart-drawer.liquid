@@ -1,0 +1,39 @@
+{%- comment -%} Slide-over cart. Contents are rendered by theme.js from /cart.js. {%- endcomment -%}
+<div class="drawer-overlay" data-drawer-overlay></div>
+<aside class="drawer cart-drawer" id="CartDrawer" data-cart-drawer role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" aria-hidden="true">
+  <header class="drawer__head">
+    <h2 class="drawer__title">{{ 'cart.title' | t }} <sup data-cart-count>{{ cart.item_count }}</sup></h2>
+    <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </header>
+
+  {%- if settings.free_shipping_threshold > 0 -%}
+    <div class="ship-meter" data-ship-meter>
+      <p class="ship-meter__text" data-ship-text></p>
+      <div class="ship-meter__bar"><span data-ship-bar></span></div>
+    </div>
+  {%- endif -%}
+
+  <div class="drawer__body" data-cart-items>
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-empty">
+        <span class="cart-empty__bulb">{% render 'icon', name: 'bulb' %}</span>
+        <p>{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--outline" data-drawer-close>Explore the collection</a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <footer class="drawer__foot" data-cart-foot {% if cart.item_count == 0 %}hidden{% endif %}>
+    <div class="drawer__row">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <strong data-cart-subtotal>{{ cart.total_price | money }}</strong>
+    </div>
+    {%- if settings.cart_note != blank -%}<p class="drawer__note">{{ settings.cart_note }}</p>{%- endif -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="btn btn--primary btn--full" data-magnetic>
+        <span>{{ 'cart.checkout' | t }}</span>{% render 'icon', name: 'arrow' %}
+      </button>
+    </form>
+    <a href="{{ routes.cart_url }}" class="drawer__link">View bag</a>
+  </footer>
+</aside>

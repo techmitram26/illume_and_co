@@ -1,0 +1,93 @@
+{%- liquid
+  assign fallbacks = 'illume-room-dining.jpg,illume-room-living.jpg,illume-room-bedroom.jpg,illume-room-foyer.jpg,illume-room-kitchen.jpg,illume-room-study.jpg' | split: ','
+-%}
+<section class="section{% if section.settings.alt_bg %} section--alt{% endif %}">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        {%- if section.settings.kicker != blank -%}<p class="eyebrow" data-reveal>{{ section.settings.kicker }}</p>{%- endif -%}
+        <h2 class="h2" data-split>{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="link-arrow" data-reveal>{{ section.settings.link_label }}{% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="cats">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign url = routes.all_products_collection_url
+          if block.settings.product_type != blank
+            assign url = block.settings.product_type | url_param_escape | prepend: '/collections/types?q='
+          endif
+          if c != blank
+            assign url = c.url
+          endif
+          if block.settings.link != blank
+            assign url = block.settings.link
+          endif
+          assign title = block.settings.title | default: c.title
+          assign fb_index = forloop.index0 | modulo: fallbacks.size
+        -%}
+        <div class="cat" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <a href="{{ url }}" class="cat__link" {% if settings.enable_tilt %}data-tilt data-tilt-max="6"{% endif %}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1400 | image_tag: class: 'cat__img', loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: title }}
+            {%- elsif c.featured_image -%}
+              {{ c.featured_image | image_url: width: 1400 | image_tag: class: 'cat__img', loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: title }}
+            {%- else -%}
+              <img class="cat__img" src="{{ fallbacks[fb_index] | asset_url }}" alt="{{ title | escape }}" width="1200" height="1200" loading="lazy">
+            {%- endif -%}
+            <div class="cat__body">
+              <div>
+                <span class="cat__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}{% if c.products_count > 0 %} · {{ c.products_count }} designs{% endif %}</span>
+                <h3 class="cat__title">{{ title }}</h3>
+              </div>
+              <span class="cat__go">{% render 'icon', name: 'arrow' %}</span>
+            </div>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category tiles · 3D",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shop by category" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Light, in every form" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all lighting" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "alt_bg", "label": "Alternate background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title (overrides collection title)" },
+        { "type": "image_picker", "id": "image", "label": "Image (overrides collection image)" },
+        { "type": "text", "id": "product_type", "label": "Product type to link to", "info": "Used when no collection is chosen, e.g. Chandeliers" },
+        { "type": "url", "id": "link", "label": "Link (overrides everything)" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Category tiles · 3D",
+      "blocks": [
+        { "type": "tile", "settings": { "title": "Chandeliers", "product_type": "Chandeliers" } },
+        { "type": "tile", "settings": { "title": "Fandeliers", "product_type": "Fandelier" } },
+        { "type": "tile", "settings": { "title": "Ceiling lights", "product_type": "Ceiling Lights" } },
+        { "type": "tile", "settings": { "title": "Wall lights", "product_type": "Wall Lights" } },
+        { "type": "tile", "settings": { "title": "Pendants", "product_type": "Pendant Lights" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,115 @@
+{%- comment -%}
+  Animated numbers. Each block can count live store data:
+  all products, product types, collections, one collection, or products with a tag / product type
+  (tag and type counts look at the first 250 products of the "all" collection).
+{%- endcomment -%}
+<section class="section section--tight{% if section.settings.alt_bg %} section--alt{% endif %}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-head">
+        <div class="section-head__text">
+          {%- if section.settings.kicker != blank -%}<p class="eyebrow" data-reveal>{{ section.settings.kicker }}</p>{%- endif -%}
+          <h2 class="h2" data-split>{{ section.settings.heading }}</h2>
+        </div>
+      </div>
+    {%- endif -%}
+    {%- paginate collections.all.products by 250 -%}
+      <div class="stats">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign num = block.settings.number
+            case block.settings.source
+              when 'all_products'
+                assign num = collections.all.products_count
+              when 'product_types'
+                assign num = 0
+                for t in shop.types
+                  if t != blank
+                    assign num = num | plus: 1
+                  endif
+                endfor
+              when 'collections'
+                assign num = collections.size
+              when 'collection'
+                assign num = block.settings.collection.products_count | default: 0
+              when 'tag'
+                assign num = 0
+                assign needle = block.settings.match | downcase | strip
+                if needle != blank
+                  for p in collections.all.products
+                    for tag in p.tags
+                      assign t = tag | downcase | strip
+                      if t == needle
+                        assign num = num | plus: 1
+                        break
+                      endif
+                    endfor
+                  endfor
+                endif
+              when 'type'
+                assign num = 0
+                assign needle = block.settings.match | downcase | strip
+                if needle != blank
+                  for p in collections.all.products
+                    assign t = p.type | downcase | strip
+                    if t == needle
+                      assign num = num | plus: 1
+                    endif
+                  endfor
+                endif
+            endcase
+          -%}
+          <div class="stat" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <div class="stat__num"><span data-count="{{ num }}">{{ num }}</span>{%- if block.settings.suffix != blank -%}<sup>{{ block.settings.suffix }}</sup>{%- endif -%}</div>
+            <p class="stat__label">{{ block.settings.label }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Animated numbers",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Why Illume" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Considered down to the lumen" },
+    { "type": "checkbox", "id": "alt_bg", "label": "Alternate background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Number",
+      "settings": [
+        { "type": "select", "id": "source", "label": "Number source", "default": "all_products", "options": [
+          { "value": "all_products", "label": "Live: all products" },
+          { "value": "tag", "label": "Live: products with a tag" },
+          { "value": "type", "label": "Live: products of a product type" },
+          { "value": "collection", "label": "Live: products in a collection" },
+          { "value": "product_types", "label": "Live: number of product types" },
+          { "value": "collections", "label": "Live: number of collections" },
+          { "value": "manual", "label": "Fixed number" }
+        ] },
+        { "type": "text", "id": "match", "label": "Tag or product type to count", "info": "For the tag / product type sources, e.g. 3-in-1 CCT or Chandeliers. Not case sensitive." },
+        { "type": "collection", "id": "collection", "label": "Collection to count" },
+        { "type": "text", "id": "number", "label": "Fixed number", "default": "2", "info": "Only used with the Fixed number source. Digits only." },
+        { "type": "text", "id": "suffix", "label": "Suffix" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Designs in the collection" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Animated numbers",
+      "blocks": [
+        { "type": "stat", "settings": { "source": "all_products", "label": "Designs in the collection" } },
+        { "type": "stat", "settings": { "source": "tag", "match": "3-in-1 CCT", "label": "Fixtures with 3-in-1 colour temperature" } },
+        { "type": "stat", "settings": { "source": "product_types", "label": "Categories, from chandeliers to fandeliers" } },
+        { "type": "stat", "settings": { "source": "manual", "number": "2", "suffix": "yr", "label": "Comprehensive fixture warranty" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

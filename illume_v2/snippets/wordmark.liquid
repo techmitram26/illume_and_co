@@ -1,0 +1,14 @@
+{%- comment -%}
+  Brand logo. Pass `variant: 'light'` for dark backgrounds.
+{%- endcomment -%}
+{%- liquid
+  assign logo = settings.logo
+  if variant == 'light' and settings.logo_light != blank
+    assign logo = settings.logo_light
+  endif
+-%}
+{%- if logo != blank -%}
+  {{ logo | image_url: width: 600 | image_tag: class: 'logo-img', alt: shop.name, widths: '200, 300, 400, 600', sizes: '260px', loading: 'eager' }}
+{%- else -%}
+  <span class="wordmark">{{ settings.wordmark | default: shop.name }}</span>
+{%- endif -%}

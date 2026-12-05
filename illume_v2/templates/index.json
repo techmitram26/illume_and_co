@@ -1,0 +1,236 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-3d",
+      "settings": {}
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "speed": 40
+      },
+      "blocks": {
+        "word_1": {
+          "type": "text",
+          "settings": {
+            "text": "Chandeliers"
+          }
+        },
+        "word_2": {
+          "type": "text",
+          "settings": {
+            "text": "Pendants",
+            "outline": true
+          }
+        },
+        "word_3": {
+          "type": "text",
+          "settings": {
+            "text": "Wall lights"
+          }
+        },
+        "word_4": {
+          "type": "text",
+          "settings": {
+            "text": "Fandeliers",
+            "outline": true
+          }
+        },
+        "word_5": {
+          "type": "text",
+          "settings": {
+            "text": "Ceiling lights"
+          }
+        },
+        "word_6": {
+          "type": "text",
+          "settings": {
+            "text": "Table lamps",
+            "outline": true
+          }
+        }
+      },
+      "block_order": [
+        "word_1",
+        "word_2",
+        "word_3",
+        "word_4",
+        "word_5",
+        "word_6"
+      ]
+    },
+    "categories": {
+      "type": "category-tiles",
+      "settings": {},
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "title": "Chandeliers",
+            "product_type": "Chandeliers"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "title": "Fandeliers",
+            "product_type": "Fandelier"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "title": "Ceiling lights",
+            "product_type": "Ceiling Lights"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "title": "Wall lights",
+            "product_type": "Wall Lights"
+          }
+        },
+        "tile_5": {
+          "type": "tile",
+          "settings": {
+            "title": "Pendants",
+            "product_type": "Pendant Lights"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "tile_5"
+      ]
+    },
+    "bestsellers": {
+      "type": "featured-products",
+      "settings": {
+        "limit": 8,
+        "columns": 4
+      }
+    },
+    "lumen": {
+      "type": "light-switch",
+      "settings": {}
+    },
+    "orbit": {
+      "type": "product-orbit",
+      "settings": {
+        "limit": 10
+      }
+    },
+    "rooms": {
+      "type": "rooms-scroll",
+      "settings": {},
+      "blocks": {
+        "room_1": {
+          "type": "room",
+          "settings": {
+            "title": "Living room",
+            "tag": "Living Room"
+          }
+        },
+        "room_2": {
+          "type": "room",
+          "settings": {
+            "title": "Dining room",
+            "tag": "Dining Room"
+          }
+        },
+        "room_3": {
+          "type": "room",
+          "settings": {
+            "title": "Bedroom",
+            "tag": "Bedroom"
+          }
+        },
+        "room_4": {
+          "type": "room",
+          "settings": {
+            "title": "Staircase & foyer",
+            "tag": "Staircase & Foyer"
+          }
+        },
+        "room_5": {
+          "type": "room",
+          "settings": {
+            "title": "Kitchen island",
+            "tag": "Kitchen Island"
+          }
+        }
+      },
+      "block_order": [
+        "room_1",
+        "room_2",
+        "room_3",
+        "room_4",
+        "room_5"
+      ]
+    },
+    "stats": {
+      "type": "stats",
+      "settings": {},
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "source": "all_products",
+            "label": "Designs in the collection"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "source": "tag",
+            "match": "3-in-1 CCT",
+            "label": "Fixtures with 3-in-1 colour temperature"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "source": "product_types",
+            "label": "Categories, from chandeliers to fandeliers"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "source": "manual",
+            "number": "2",
+            "suffix": "yr",
+            "label": "Comprehensive fixture warranty"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
+    },
+    "showroom": {
+      "type": "image-with-text",
+      "settings": {
+        "fallback_image": "illume-room-foyer.jpg"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "categories",
+    "bestsellers",
+    "lumen",
+    "orbit",
+    "rooms",
+    "stats",
+    "showroom"
+  ]
+}

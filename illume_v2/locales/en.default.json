@@ -1,0 +1,51 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "search": "Search",
+    "menu": "Menu",
+    "close": "Close",
+    "cart": "Bag",
+    "account": "Account",
+    "view_all": "View all",
+    "password_page": {
+      "login_form_heading": "Enter store using password",
+      "login_password_button": "Enter",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_error": "Wrong password!",
+      "admin_link_html": "Are you the store owner? <a href=\"/admin\" class=\"link\">Log in here</a>"
+    }
+  },
+  "products": {
+    "add_to_cart": "Add to bag",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "sale": "Sale",
+    "quantity": "Quantity",
+    "from": "From"
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Your bag is empty.",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "continue": "Continue shopping",
+    "remove": "Remove"
+  },
+  "customer": {
+    "login": "Sign in",
+    "register": "Create account",
+    "logout": "Sign out"
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Here's your {{ value }} gift card for {{ shop }}!",
+      "subtext": "Your gift card",
+      "expired": "Expired on {{ expiry }}",
+      "expires_on": "Expires on {{ expiry }}",
+      "redeem_html": "Use this code at checkout to redeem your gift card",
+      "copy_code": "Copy code",
+      "print_gift_card": "Print"
+    }
+  }
+}

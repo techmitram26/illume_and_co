@@ -1,0 +1,11 @@
+{%- comment -%} Params: form, id {%- endcomment -%}
+<div class="field"><label for="AddrFirst_{{ id }}">First name</label><input id="AddrFirst_{{ id }}" type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+<div class="field"><label for="AddrLast_{{ id }}">Last name</label><input id="AddrLast_{{ id }}" type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+<div class="field"><label for="AddrAddress1_{{ id }}">Address</label><input id="AddrAddress1_{{ id }}" type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+<div class="field"><label for="AddrAddress2_{{ id }}">Apartment, suite</label><input id="AddrAddress2_{{ id }}" type="text" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+<div class="field"><label for="AddrCity_{{ id }}">City</label><input id="AddrCity_{{ id }}" type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+<div class="field"><label for="AddrCountry_{{ id }}">Country</label><select id="AddrCountry_{{ id }}" name="address[country]" data-default="{{ form.country }}">{{ all_country_option_tags }}</select></div>
+<div class="field"><label for="AddrProvince_{{ id }}">State</label><input id="AddrProvince_{{ id }}" type="text" name="address[province]" value="{{ form.province }}" autocomplete="address-level1"></div>
+<div class="field"><label for="AddrZip_{{ id }}">PIN code</label><input id="AddrZip_{{ id }}" type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></div>
+<div class="field"><label for="AddrPhone_{{ id }}">Phone</label><input id="AddrPhone_{{ id }}" type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+<label class="check"><input type="checkbox" name="address[default]" value="1" {% if form.set_as_default_checkbox %}checked{% endif %}><span>Set as default address</span></label>

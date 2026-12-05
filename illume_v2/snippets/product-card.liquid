@@ -1,0 +1,75 @@
+{%- comment -%}
+  3D tilt product card.
+  Params: product (object), index (number, for stagger), placeholder_index (number, when product is blank)
+{%- endcomment -%}
+{%- liquid
+  assign i = index | default: 0
+-%}
+{%- if product != blank -%}
+  {%- liquid
+    assign variant = product.selected_or_first_available_variant
+    assign second = product.media[1]
+    assign main_alt = product.featured_media.alt | default: product.title
+    assign on_sale = false
+    if product.compare_at_price > product.price
+      assign on_sale = true
+    endif
+  -%}
+  <article class="card" data-reveal style="--i: {{ i | modulo: 8 }}">
+    <div class="card__frame" {% if settings.enable_tilt %}data-tilt{% endif %}>
+      <a href="{{ product.url }}" class="card__media{% if settings.card_hover_image and second %} has-hover{% endif %}" aria-label="{{ product.title | escape }}">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 900 | image_tag: class: 'card__img card__img--main', loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', alt: main_alt }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'card__img card__img--main placeholder-svg' }}
+        {%- endif -%}
+        {%- if settings.card_hover_image and second -%}
+          {{ second | image_url: width: 900 | image_tag: class: 'card__img card__img--hover', loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', alt: '' }}
+        {%- endif -%}
+        <span class="card__glare" aria-hidden="true"></span>
+      </a>
+      <div class="card__badges">
+        {%- if product.available == false -%}
+          <span class="badge badge--dark">{{ 'products.sold_out' | t }}</span>
+        {%- elsif on_sale -%}
+          <span class="badge">{{ 'products.sale' | t }}</span>
+        {%- endif -%}
+      </div>
+      {%- if settings.card_quick_add and product.available -%}
+        {%- if product.has_only_default_variant -%}
+          <form method="post" action="{{ routes.cart_add_url }}" class="card__quick" data-product-form>
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="card__quick-btn" aria-label="Add {{ product.title | escape }} to bag">
+              {% render 'icon', name: 'plus' %}<span>Quick add</span>
+            </button>
+          </form>
+        {%- else -%}
+          <a href="{{ product.url }}" class="card__quick card__quick-btn">{% render 'icon', name: 'arrow' %}<span>Choose options</span></a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    <div class="card__info">
+      {%- if settings.card_show_type and product.type != blank -%}
+        <p class="card__type">{{ product.type }}</p>
+      {%- endif -%}
+      <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+      {% render 'price', product: product %}
+    </div>
+  </article>
+{%- else -%}
+  {%- assign p = placeholder_index | default: 1 | modulo: 6 | plus: 1 -%}
+  <article class="card" data-reveal style="--i: {{ i | modulo: 8 }}">
+    <div class="card__frame" {% if settings.enable_tilt %}data-tilt{% endif %}>
+      <div class="card__media">
+        {{ 'product-' | append: p | placeholder_svg_tag: 'card__img card__img--main placeholder-svg' }}
+        <span class="card__glare" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="card__info">
+      <p class="card__type">Chandeliers</p>
+      <h3 class="card__title">Signature fixture</h3>
+      <div class="price"><span class="price__now">{{ 2499900 | money }}</span></div>
+    </div>
+  </article>
+{%- endif -%}

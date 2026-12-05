@@ -1,0 +1,131 @@
+<footer class="footer section--dark" data-footer>
+  <div class="footer__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer__cta" data-reveal>
+      <p class="eyebrow">{{ section.settings.kicker }}</p>
+      <h2 class="footer__headline display" data-split>{{ section.settings.headline }}</h2>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--light" data-magnetic>
+          <span>{{ section.settings.button_label }}</span>{% render 'icon', name: 'arrow' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__brand" data-reveal>
+        <a href="{{ routes.root_url }}" class="footer__logo">{% render 'wordmark', variant: 'light' %}</a>
+        <p>{{ section.settings.about }}</p>
+        <div class="footer__social">
+          {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
+          {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a>{%- endif -%}
+          {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest">{% render 'icon', name: 'pinterest' %}</a>{%- endif -%}
+          {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', name: 'youtube' %}</a>{%- endif -%}
+        </div>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            {%- assign fmenu = linklists[block.settings.menu] -%}
+            <div class="footer__col" data-reveal style="--i: {{ forloop.index }}" {{ block.shopify_attributes }}>
+              <h3 class="footer__title">{{ block.settings.title | default: fmenu.title }}</h3>
+              <ul>
+                {%- for link in fmenu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- else -%}
+                  <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+                  <li><a href="{{ routes.search_url }}">Search</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- when 'contact' -%}
+            <div class="footer__col" data-reveal style="--i: {{ forloop.index }}" {{ block.shopify_attributes }}>
+              <h3 class="footer__title">{{ block.settings.title }}</h3>
+              <ul class="footer__contact">
+                {%- if settings.store_address != blank -%}<li>{% render 'icon', name: 'pin' %}<span>{{ settings.store_address }}</span></li>{%- endif -%}
+                {%- if settings.store_phone != blank -%}<li><a href="tel:{{ settings.store_phone | remove: ' ' }}">{{ settings.store_phone }}</a></li>{%- endif -%}
+                {%- if settings.store_email != blank -%}<li><a href="mailto:{{ settings.store_email }}">{{ settings.store_email }}</a></li>{%- endif -%}
+                {%- if block.settings.hours != blank -%}<li><span>{{ block.settings.hours }}</span></li>{%- endif -%}
+              </ul>
+            </div>
+          {%- when 'newsletter' -%}
+            <div class="footer__col footer__news" data-reveal style="--i: {{ forloop.index }}" {{ block.shopify_attributes }}>
+              <h3 class="footer__title">{{ block.settings.title }}</h3>
+              <p>{{ block.settings.text }}</p>
+              {%- form 'customer', class: 'news-form', id: 'FooterNewsletter' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <p class="news-form__ok">Thank you — you're on the list.</p>
+                {%- else -%}
+                  <label for="FooterEmail" class="visually-hidden">Email</label>
+                  <input id="FooterEmail" type="email" name="contact[email]" placeholder="Email address" required autocomplete="email">
+                  <button type="submit" aria-label="Subscribe">{% render 'icon', name: 'arrow' %}</button>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__mega-word" aria-hidden="true" data-parallax="-0.08">{{ section.settings.big_word }}</div>
+
+    <div class="footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. {{ section.settings.legal }}</p>
+      <div class="footer__pay">
+        {%- for type in shop.enabled_payment_types limit: 8 -%}
+          {{ type | payment_type_svg_tag: class: 'pay-icon' }}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "CTA kicker", "default": "Pune · The art of illumination" },
+    { "type": "text", "id": "headline", "label": "CTA headline", "default": "Let there be light, beautifully." },
+    { "type": "text", "id": "button_label", "label": "CTA button label", "default": "Explore the collection" },
+    { "type": "url", "id": "button_link", "label": "CTA button link" },
+    { "type": "textarea", "id": "about", "label": "Brand text", "default": "Curated decorative and architectural lighting — chandeliers, pendants and sculptural wall lights, designed to turn rooms into atmospheres." },
+    { "type": "text", "id": "big_word", "label": "Oversized footer word", "default": "illume" },
+    { "type": "text", "id": "legal", "label": "Legal line", "default": "All rights reserved." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Showroom" },
+        { "type": "text", "id": "hours", "label": "Opening hours", "default": "Mon – Sat · 10:30 am – 8:30 pm" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "The Lumen Letter" },
+        { "type": "text", "id": "text", "label": "Text", "default": "New collections, styling notes and private previews." }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "menu", "settings": { "title": "Explore", "menu": "footer" } },
+      { "type": "contact", "settings": {} },
+      { "type": "newsletter", "settings": {} }
+    ]
+  }
+}
+{% endschema %}

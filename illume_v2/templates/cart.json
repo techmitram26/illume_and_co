@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {}
+    },
+    "recs": {
+      "type": "featured-products",
+      "settings": {
+        "kicker": "Before you go",
+        "heading": "Add a little more glow",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recs"
+  ]
+}

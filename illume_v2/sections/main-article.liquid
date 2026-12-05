@@ -1,0 +1,15 @@
+<article class="section">
+  <div class="container article">
+    <p class="eyebrow">{{ article.published_at | date: '%d %B %Y' }}{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
+    <h1 class="h1" data-split>{{ article.title }}</h1>
+    {%- if article.image -%}
+      <div class="article__hero" data-reveal="clip">{{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '800, 1200, 1600', sizes: '(min-width: 990px) 780px, 100vw', alt: article.title }}</div>
+    {%- endif -%}
+    <div class="rte" data-reveal style="margin-top: 30px;">{{ article.content }}</div>
+    <p style="margin-top: 50px;"><a href="{{ blog.url }}" class="link-arrow">Back to {{ blog.title }}{% render 'icon', name: 'arrow' %}</a></p>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

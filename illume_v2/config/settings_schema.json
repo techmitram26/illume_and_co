@@ -1,0 +1,85 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Illume v2",
+    "theme_version": "2.0.0",
+    "theme_author": "Illume & Co.",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo (dark, for light backgrounds)" },
+      { "type": "image_picker", "id": "logo_light", "label": "Logo (light, for dark backgrounds)", "info": "Used over the hero and in the footer. Falls back to the text wordmark." },
+      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 80, "max": 260, "step": 5, "unit": "px", "default": 150 },
+      { "type": "text", "id": "wordmark", "label": "Text wordmark", "default": "ILLUME & CO." },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 x 32 px .png" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_bg", "label": "Background (ivory)", "default": "#F4EFE7" },
+      { "type": "color", "id": "color_bg_alt", "label": "Alternate background (sand)", "default": "#EAE2D5" },
+      { "type": "color", "id": "color_ink", "label": "Text (espresso)", "default": "#1E1A16" },
+      { "type": "color", "id": "color_muted", "label": "Muted text (taupe)", "default": "#7D7366" },
+      { "type": "color", "id": "color_accent", "label": "Accent (muted gold)", "default": "#B69A70" },
+      { "type": "color", "id": "color_accent_light", "label": "Accent highlight (champagne)", "default": "#E3CFA8" },
+      { "type": "color", "id": "color_dark", "label": "Dark sections (charcoal)", "default": "#14110E" }
+    ]
+  },
+  {
+    "name": "Motion & 3D",
+    "settings": [
+      { "type": "paragraph", "content": "All motion turns off automatically for visitors who ask their device for reduced motion." },
+      { "type": "checkbox", "id": "enable_loader", "label": "Show intro curtain (first visit per session)", "default": true },
+      { "type": "checkbox", "id": "enable_cursor", "label": "Show light-glow cursor (desktop)", "default": true },
+      { "type": "checkbox", "id": "enable_tilt", "label": "3D tilt on product cards and images", "default": true },
+      { "type": "checkbox", "id": "enable_reveal", "label": "Reveal sections on scroll", "default": true },
+      { "type": "checkbox", "id": "enable_grain", "label": "Subtle film grain texture", "default": true }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      { "type": "select", "id": "card_ratio", "label": "Image ratio", "default": "portrait", "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ] },
+      { "type": "checkbox", "id": "card_hover_image", "label": "Show second image on hover", "default": true },
+      { "type": "checkbox", "id": "card_show_type", "label": "Show product type", "default": true },
+      { "type": "checkbox", "id": "card_quick_add", "label": "Show quick add button", "default": true }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "select", "id": "cart_type", "label": "Cart type", "default": "drawer", "options": [
+        { "value": "drawer", "label": "Drawer" },
+        { "value": "page", "label": "Page" }
+      ] },
+      { "type": "text", "id": "cart_note", "label": "Drawer note", "default": "Insured, fragile-safe delivery across India. Taxes calculated at checkout." },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (in store currency, 0 to hide)", "default": 5000 }
+    ]
+  },
+  {
+    "name": "Contact",
+    "settings": [
+      { "type": "text", "id": "store_phone", "label": "Phone", "default": "+91 89834 04458" },
+      { "type": "text", "id": "store_whatsapp", "label": "WhatsApp number (digits with country code)", "default": "918983404458" },
+      { "type": "text", "id": "store_email", "label": "Email", "default": "enlighteningworld01@gmail.com" },
+      { "type": "textarea", "id": "store_address", "label": "Showroom address", "default": "354, Budhwar Peth, Near Pasodya Vithoba Temple, Pune, Maharashtra 411002" },
+      { "type": "checkbox", "id": "enable_whatsapp", "label": "Show floating WhatsApp button", "default": true }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL", "default": "https://instagram.com/illumeandcopune" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest URL" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube URL" }
+    ]
+  }
+]

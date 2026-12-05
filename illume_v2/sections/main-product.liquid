@@ -1,0 +1,225 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign featured = variant.featured_media | default: product.featured_media
+  assign tags_down = product.tags | join: '|' | downcase
+  assign has_cct = false
+  if tags_down contains '3-in-1' or tags_down contains '3 in 1' or tags_down contains 'cct'
+    assign has_cct = true
+  endif
+  assign wa = settings.store_whatsapp | remove: '+' | remove: ' '
+  assign wa_text = 'Hello Illume & Co., I am interested in ' | append: product.title | append: ' — ' | append: shop.url | append: product.url
+-%}
+
+<section class="pdp" data-product id="product-{{ section.id }}">
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a><span>/</span>
+      {%- if collection -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a><span>/</span>
+      {%- elsif product.type != blank -%}
+        <a href="{{ product.type | url_for_type }}">{{ product.type }}</a><span>/</span>
+      {%- endif -%}
+      <span aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <div class="pdp__grid">
+      {%- comment -%} Gallery {%- endcomment -%}
+      <div class="gallery" data-gallery>
+        <div class="gallery__thumbs" role="tablist" aria-label="Product images">
+          {%- for media in product.media -%}
+            {%- liquid
+              assign thumb_active = false
+              if featured != blank and media.id == featured.id
+                assign thumb_active = true
+              elsif featured == blank and forloop.first
+                assign thumb_active = true
+              endif
+            -%}
+            <button type="button" class="gallery__thumb{% if thumb_active %} is-active{% endif %}" aria-label="Show image {{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+        <div class="gallery__main">
+          <div class="gallery__frame" {% if settings.enable_tilt %}data-tilt data-tilt-max="5"{% endif %}>
+            {%- if product.media.size > 0 -%}
+              {%- for media in product.media -%}
+                {%- assign is_active = false -%}
+                {%- if featured != blank and media.id == featured.id -%}{%- assign is_active = true -%}{%- elsif featured == blank and forloop.first -%}{%- assign is_active = true -%}{%- endif -%}
+                <div class="gallery__slide{% if is_active %} is-active{% endif %}" data-media-id="{{ media.id }}">
+                  {%- case media.media_type -%}
+                    {%- when 'video', 'external_video' -%}
+                      {{ media | media_tag: autoplay: false, loop: true, controls: true }}
+                    {%- else -%}
+                      {%- if is_active -%}{%- assign load = 'eager' -%}{%- else -%}{%- assign load = 'lazy' -%}{%- endif -%}
+                      {%- assign media_alt = media.alt | default: product.title -%}
+                      {{ media.preview_image | image_url: width: 1600 | image_tag: loading: load, widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', alt: media_alt }}
+                  {%- endcase -%}
+                </div>
+              {%- endfor -%}
+            {%- else -%}
+              <div class="gallery__slide is-active">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+            {%- endif -%}
+            <span class="card__glare" aria-hidden="true"></span>
+            <span class="gallery__glow" aria-hidden="true"></span>
+          </div>
+          <div class="gallery__tools">
+            <button type="button" class="gallery__tool" data-light-toggle aria-pressed="false" data-on="Light on" data-off="Preview lit">
+              {% render 'icon', name: 'bulb' %}<span>Preview lit</span>
+            </button>
+          </div>
+          {%- if product.media.size > 1 -%}
+            <div class="gallery__nav">
+              <button type="button" data-gallery-prev aria-label="Previous image">{% render 'icon', name: 'arrow-left' %}</button>
+              <button type="button" data-gallery-next aria-label="Next image">{% render 'icon', name: 'arrow' %}</button>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Info {%- endcomment -%}
+      <div class="pdp__info">
+        {%- if product.type != blank -%}<p class="pdp__type" data-reveal>{{ product.type }}</p>{%- endif -%}
+        <h1 class="pdp__title" data-split>{{ product.title }}</h1>
+        <p class="pdp__sku" {% if variant.sku == blank %}hidden{% endif %}>Model · <span data-sku>{{ variant.sku }}</span></p>
+
+        <div class="pdp__price" data-reveal>
+          {% render 'price', product: product, variant: variant, large: true %}
+          <p class="pdp__tax">
+            {%- if cart.taxes_included -%}Inclusive of all taxes.{%- else -%}Taxes calculated at checkout.{%- endif -%}
+            {%- if shop.shipping_policy.body != blank %} <a href="{{ shop.shipping_policy.url }}" style="text-decoration: underline;">Shipping</a>{% endif -%}
+          </p>
+        </div>
+
+        {%- form 'product', product, data-product-form: '', id: 'ProductForm' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="opt" data-option-index="{{ forloop.index0 }}">
+                <legend class="opt__label">{{ option.name }} <span data-option-value>{{ option.selected_value }}</span></legend>
+                <div class="opt__values">
+                  {%- for value in option.values -%}
+                    <input type="radio" id="opt-{{ section.id }}-{{ forloop.parentloop.index0 }}-{{ forloop.index0 }}" name="option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                    <label for="opt-{{ section.id }}-{{ forloop.parentloop.index0 }}-{{ forloop.index0 }}">{{ value }}</label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          {%- if has_cct and section.settings.show_cct -%}
+            <div class="opt">
+              <p class="opt__label">Light colour <span data-cct-label>Warm white 3000K</span></p>
+              <input type="hidden" name="properties[Light colour]" value="Warm white 3000K" data-cct-input>
+              <div class="cct" role="group" aria-label="Light colour">
+                <button type="button" class="cct__btn" data-pdp-cct="255, 196, 128" data-label="Warm white 3000K" aria-pressed="true" style="--c: 255, 196, 128"><i></i>Warm</button>
+                <button type="button" class="cct__btn" data-pdp-cct="255, 236, 205" data-label="Neutral white 4000K" aria-pressed="false" style="--c: 255, 236, 205"><i></i>Neutral</button>
+                <button type="button" class="cct__btn" data-pdp-cct="214, 232, 255" data-label="Cool white 6000K" aria-pressed="false" style="--c: 214, 232, 255"><i></i>Cool</button>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="pdp__buy">
+            <div class="qty">
+              <button type="button" data-qty-step="-1" aria-label="Decrease quantity">{% render 'icon', name: 'minus' %}</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}" data-qty-input>
+              <button type="button" data-qty-step="1" aria-label="Increase quantity">{% render 'icon', name: 'plus' %}</button>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full" data-add-btn data-magnetic
+              data-add="{{ 'products.add_to_cart' | t }}" data-soldout="{{ 'products.sold_out' | t }}" data-unavailable="{{ 'products.unavailable' | t }}"
+              {% unless variant.available %}disabled{% endunless %}>
+              <span>{%- if variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
+            </button>
+          </div>
+        {%- endform -%}
+
+        {%- if wa != blank -%}
+          <a class="pdp__wa" href="https://wa.me/{{ wa }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener">
+            {% render 'icon', name: 'whatsapp' %}Ask a lighting expert
+          </a>
+        {%- endif -%}
+
+        <div class="pdp__perks">
+          <div class="perk">{% render 'icon', name: 'shield' %}{{ section.settings.perk_1 }}</div>
+          <div class="perk">{% render 'icon', name: 'truck' %}{{ section.settings.perk_2 }}</div>
+          <div class="perk">{% render 'icon', name: 'pin' %}{{ section.settings.perk_3 }}</div>
+        </div>
+
+        <div class="pdp__accs">
+          {%- if product.description != blank -%}
+            <details class="acc" open>
+              <summary>Details &amp; specifications {% render 'icon', name: 'plus' %}</summary>
+              <div class="acc__body rte">{{ product.description }}</div>
+            </details>
+          {%- endif -%}
+          {%- for block in section.blocks -%}
+            <details class="acc" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }} {% render 'icon', name: 'plus' %}</summary>
+              <div class="acc__body rte">
+                {{ block.settings.content }}
+                {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+              </div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-buy" data-sticky-buy aria-hidden="true">
+    {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+    <span class="sticky-buy__title">{{ product.title }}</span>
+    <strong data-sticky-price>{{ variant.price | money }}</strong>
+    <button type="button" class="btn btn--primary" data-sticky-submit tabindex="-1"><span>{{ 'products.add_to_cart' | t }}</span></button>
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {%- if product.featured_media -%}"image": [{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+    "description": {{ product.description | strip_html | truncate: 500 | json }},
+    {%- if variant.sku != blank -%}"sku": {{ variant.sku | json }},{%- endif -%}
+    "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    "offers": [
+      {%- for v in product.variants -%}
+        {
+          "@type": "Offer",
+          {%- if v.sku != blank -%}"sku": {{ v.sku | json }},{%- endif -%}
+          "availability": "http://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
+          "price": {{ v.price | divided_by: 100.00 | json }},
+          "priceCurrency": {{ cart.currency.iso_code | json }},
+          "url": {{ request.origin | append: v.url | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Product page",
+  "settings": [
+    { "type": "checkbox", "id": "show_cct", "label": "Show light colour picker on 3-in-1 CCT products", "default": true, "info": "Shown when the product has a tag containing 3-in-1 or CCT. The choice is saved on the order line." },
+    { "type": "text", "id": "perk_1", "label": "Perk 1", "default": "2-year fixture warranty" },
+    { "type": "text", "id": "perk_2", "label": "Perk 2", "default": "Insured, fragile-safe delivery" },
+    { "type": "text", "id": "perk_3", "label": "Perk 3", "default": "See it live in our Pune showroom" }
+  ],
+  "blocks": [
+    {
+      "type": "collapsible",
+      "name": "Collapsible tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Delivery & installation" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Every fixture ships insured and packed for fragile transit. Installation support is available in Pune.</p>" },
+        { "type": "page", "id": "page", "label": "Content from page" }
+      ]
+    }
+  ]
+}
+{% endschema %}

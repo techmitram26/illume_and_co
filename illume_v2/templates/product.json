@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "tab_1": {
+          "type": "collapsible",
+          "settings": {
+            "title": "Delivery & installation",
+            "content": "<p>Every fixture ships insured and packed for fragile transit across India. Installation support is available in Pune.</p>"
+          }
+        },
+        "tab_2": {
+          "type": "collapsible",
+          "settings": {
+            "title": "Care",
+            "content": "<p>Switch off and let the fixture cool before cleaning. Wipe with a soft, dry microfibre cloth. Avoid water and chemical cleaners on metal finishes.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2"
+      ]
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

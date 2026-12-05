@@ -1,0 +1,45 @@
+<section class="marquee{% if section.settings.reverse %} marquee--reverse{% endif %}{% if section.settings.dark %} section--dark{% endif %}" data-marquee style="--speed: {{ section.settings.speed }}s">
+  <div class="marquee__track">
+    {%- for i in (1..2) -%}
+      <div class="marquee__group" {% if forloop.index == 2 %}aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <span class="marquee__item{% if block.settings.outline %} marquee__item--outline{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+          <span class="marquee__sep" aria-hidden="true">✦</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "tag": "div",
+  "settings": [
+    { "type": "range", "id": "speed", "label": "Loop duration", "min": 10, "max": 80, "step": 2, "unit": "s", "default": 40 },
+    { "type": "checkbox", "id": "reverse", "label": "Reverse direction", "default": false },
+    { "type": "checkbox", "id": "dark", "label": "Dark background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Word",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Chandeliers" },
+        { "type": "checkbox", "id": "outline", "label": "Outline style", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        { "type": "text", "settings": { "text": "Chandeliers" } },
+        { "type": "text", "settings": { "text": "Pendants", "outline": true } },
+        { "type": "text", "settings": { "text": "Wall lights" } },
+        { "type": "text", "settings": { "text": "Fandeliers", "outline": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

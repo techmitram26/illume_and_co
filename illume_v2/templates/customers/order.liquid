@@ -1,0 +1,23 @@
+<div class="container section">
+  <p><a href="{{ routes.account_url }}" class="link-arrow">Back to account{% render 'icon', name: 'arrow' %}</a></p>
+  <h1 class="h2" style="margin: 26px 0;">Order {{ order.name }}</h1>
+  <p class="muted">Placed {{ order.created_at | date: '%d %B %Y' }}{% if order.cancelled %} · Cancelled: {{ order.cancel_reason_label }}{% endif %}</p>
+  <table class="table" style="margin-top: 30px;">
+    <thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>
+      {%- for line in order.line_items -%}
+        <tr><td>{{ line.title | link_to: line.product.url }}</td><td>{{ line.sku }}</td><td>{{ line.final_price | money }}</td><td>{{ line.quantity }}</td><td>{{ line.final_line_price | money }}</td></tr>
+      {%- endfor -%}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="4">Subtotal</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+      {%- for shipping_method in order.shipping_methods -%}<tr><td colspan="4">Shipping ({{ shipping_method.title }})</td><td>{{ shipping_method.price | money }}</td></tr>{%- endfor -%}
+      {%- for tax_line in order.tax_lines -%}<tr><td colspan="4">Tax ({{ tax_line.title }})</td><td>{{ tax_line.price | money }}</td></tr>{%- endfor -%}
+      <tr><td colspan="4"><strong>Total</strong></td><td><strong>{{ order.total_price | money }}</strong></td></tr>
+    </tfoot>
+  </table>
+  <div class="cart-page__grid" style="margin-top: 40px;">
+    <div><h2 class="h3">Billing address</h2>{{ order.billing_address | format_address }}</div>
+    <div><h2 class="h3">Shipping address</h2>{{ order.shipping_address | format_address }}</div>
+  </div>
+</div>

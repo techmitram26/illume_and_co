@@ -1,0 +1,104 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="hero" data-hero id="hero-{{ section.id }}">
+  <div class="hero__aura" aria-hidden="true"></div>
+  <div class="hero__rings" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      {%- if s.kicker != blank -%}<p class="eyebrow" data-reveal>{{ s.kicker }}</p>{%- endif -%}
+      <h1 class="hero__title display" data-split>
+        <span class="line">{{ s.title_line_1 }}</span>
+        <span class="line line--indent">{{ s.title_line_2 }}</span>
+      </h1>
+      {%- if s.text != blank -%}<p class="hero__sub lead" data-reveal style="--i: 3">{{ s.text }}</p>{%- endif -%}
+      <div class="hero__ctas" data-reveal style="--i: 4">
+        {%- if s.button_1_label != blank -%}
+          <a href="{{ s.button_1_link | default: routes.all_products_collection_url }}" class="btn btn--primary" data-magnetic><span>{{ s.button_1_label }}</span>{% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        {%- if s.button_2_label != blank -%}
+          <a href="{{ s.button_2_link | default: routes.all_products_collection_url }}" class="btn btn--outline" data-magnetic><span>{{ s.button_2_label }}</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="hero__stage">
+      <div class="hero__stage-inner" data-reveal="scale" style="--i: 2">
+      <div class="hero__scene" data-hero-scene>
+        <div class="hero__layer hero__layer--back" data-depth="-0.6">
+          {%- if s.image_back != blank -%}
+            {{ s.image_back | image_url: width: 700 | image_tag: loading: 'eager', widths: '400, 700', sizes: '30vw', alt: '' }}
+          {%- else -%}
+            <img src="{{ 'illume-hero-2.webp' | asset_url }}" alt="" width="1200" height="1200" loading="eager">
+          {%- endif -%}
+        </div>
+        <div class="hero__layer hero__layer--main" data-depth="0.35">
+          {%- if s.image_main != blank -%}
+            {%- assign main_alt = s.image_main.alt | default: s.title_line_1 -%}
+            {{ s.image_main | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 45vw, 90vw', alt: main_alt }}
+          {%- else -%}
+            <img src="{{ 'illume-hero-1.webp' | asset_url }}" alt="Sculptural gold chandelier" width="1200" height="1200" loading="eager" fetchpriority="high">
+          {%- endif -%}
+        </div>
+        <div class="hero__layer hero__layer--front" data-depth="1">
+          {%- if s.image_front != blank -%}
+            {{ s.image_front | image_url: width: 600 | image_tag: loading: 'eager', widths: '300, 600', sizes: '25vw', alt: '' }}
+          {%- else -%}
+            <img src="{{ 'illume-hero-4.webp' | asset_url }}" alt="" width="1200" height="1200" loading="eager">
+          {%- endif -%}
+        </div>
+      </div>
+
+      <a href="{{ s.badge_link | default: routes.all_products_collection_url }}" class="hero__badge" aria-label="{{ s.badge_text | escape }}" data-magnetic>
+        <svg viewBox="0 0 136 136" aria-hidden="true">
+          <defs><path id="badge-path-{{ section.id }}" d="M68,68 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
+          <text><textPath href="#badge-path-{{ section.id }}">{{ s.badge_text }} ✦ {{ s.badge_text }} ✦</textPath></text>
+        </svg>
+        {% render 'icon', name: 'arrow' %}
+      </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__foot">
+    <div class="container">
+      <ul class="hero__usps">
+        {%- if s.usp_1 != blank -%}<li>{% render 'icon', name: 'shield' %}{{ s.usp_1 }}</li>{%- endif -%}
+        {%- if s.usp_2 != blank -%}<li>{% render 'icon', name: 'bulb' %}{{ s.usp_2 }}</li>{%- endif -%}
+        {%- if s.usp_3 != blank -%}<li>{% render 'icon', name: 'truck' %}{{ s.usp_3 }}</li>{%- endif -%}
+      </ul>
+      <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero · 3D floating",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "The 2026 Collection" },
+    { "type": "text", "id": "title_line_1", "label": "Title line 1", "default": "Sculpted" },
+    { "type": "text", "id": "title_line_2", "label": "Title line 2", "default": "in light." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Chandeliers, pendants and wall lights crafted to turn every room into an atmosphere — curated in Pune, delivered across India." },
+    { "type": "text", "id": "button_1_label", "label": "Primary button label", "default": "Shop the collection" },
+    { "type": "url", "id": "button_1_link", "label": "Primary button link" },
+    { "type": "text", "id": "button_2_label", "label": "Secondary button label", "default": "Book a showroom visit" },
+    { "type": "url", "id": "button_2_link", "label": "Secondary button link" },
+    { "type": "header", "content": "Floating images", "info": "Use product cut-outs saved with a transparent background (PNG or WebP)." },
+    { "type": "image_picker", "id": "image_main", "label": "Main (centre)" },
+    { "type": "image_picker", "id": "image_back", "label": "Back layer" },
+    { "type": "image_picker", "id": "image_front", "label": "Front layer" },
+    { "type": "header", "content": "Rotating badge" },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Explore the edit" },
+    { "type": "url", "id": "badge_link", "label": "Badge link" },
+    { "type": "header", "content": "Highlights" },
+    { "type": "text", "id": "usp_1", "label": "Highlight 1", "default": "2-year warranty" },
+    { "type": "text", "id": "usp_2", "label": "Highlight 2", "default": "3-in-1 CCT" },
+    { "type": "text", "id": "usp_3", "label": "Highlight 3", "default": "Insured pan-India delivery" }
+  ],
+  "presets": [{ "name": "Hero · 3D floating" }]
+}
+{% endschema %}

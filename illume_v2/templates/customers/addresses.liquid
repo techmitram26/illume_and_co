@@ -1,0 +1,27 @@
+<div class="container section" style="max-width: 900px;">
+  <p><a href="{{ routes.account_url }}" class="link-arrow">Back to account{% render 'icon', name: 'arrow' %}</a></p>
+  <h1 class="h2" style="margin: 26px 0;">Addresses</h1>
+  {%- paginate customer.addresses by 10 -%}
+    {%- for address in customer.addresses -%}
+      <details class="acc">
+        <summary>{{ address.first_name }} {{ address.last_name }}{% if address == customer.default_address %} · Default{% endif %} {% render 'icon', name: 'plus' %}</summary>
+        <div class="acc__body">
+          {{ address | format_address }}
+          {%- form 'customer_address', address -%}
+            {% render 'address-fields', form: form, id: address.id %}
+            <button type="submit" class="btn btn--primary"><span>Update address</span></button>
+          {%- endform -%}
+          <form method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}" style="margin-top: 12px;">
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" class="line-item__remove" onclick="return confirm('Delete this address?')">Delete</button>
+          </form>
+        </div>
+      </details>
+    {%- endfor -%}
+  {%- endpaginate -%}
+  <h2 class="h3" style="margin: 40px 0 20px;">Add a new address</h2>
+  {%- form 'customer_address', customer.new_address -%}
+    {% render 'address-fields', form: form, id: 'new' %}
+    <button type="submit" class="btn btn--primary"><span>Add address</span></button>
+  {%- endform -%}
+</div>

@@ -1,0 +1,35 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- assign gc_value = gift_card.initial_value | money -%}
+    <title>{{ 'gift_cards.issued.title' | t: value: gc_value, shop: shop.name }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+      :root { --bg: {{ settings.color_bg }}; --bg-alt: {{ settings.color_bg_alt }}; --ink: {{ settings.color_ink }}; --ink-rgb: {{ settings.color_ink.red }}, {{ settings.color_ink.green }}, {{ settings.color_ink.blue }}; --muted: {{ settings.color_muted }}; --accent: {{ settings.color_accent }}; --accent-rgb: {{ settings.color_accent.red }}, {{ settings.color_accent.green }}, {{ settings.color_accent.blue }}; --accent-light: {{ settings.color_accent_light }}; --dark: {{ settings.color_dark }}; --dark-rgb: {{ settings.color_dark.red }}, {{ settings.color_dark.green }}, {{ settings.color_dark.blue }}; --logo-width: {{ settings.logo_width }}px; --card-ratio: 4 / 5; }
+    </style>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="pw">
+      <div class="pw__inner">
+        <div style="margin-bottom: 30px;">{% render 'wordmark' %}</div>
+        <p class="eyebrow" style="justify-content:center">{{ 'gift_cards.issued.subtext' | t }}</p>
+        <h1 class="h1">{{ gift_card.balance | money }}</h1>
+        {%- if gift_card.expired or gift_card.enabled == false -%}
+          <p class="form-msg form-msg--error" style="margin-top: 20px;">{{ 'gift_cards.issued.expired' | t: expiry: gift_card.expires_on }}</p>
+        {%- elsif gift_card.expires_on -%}
+          <p class="muted">{{ 'gift_cards.issued.expires_on' | t: expiry: gift_card.expires_on }}</p>
+        {%- endif -%}
+        <p style="margin-top: 26px;">{{ 'gift_cards.issued.redeem_html' | t }}</p>
+        <p class="h3" style="letter-spacing: .14em; margin: 14px 0 30px;">{{ gift_card.code | format_code }}</p>
+        {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}" style="display:inline-block; margin-bottom: 20px;"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="Add to Apple Wallet"></a><br>{%- endif -%}
+        <a href="{{ shop.url }}" class="btn btn--primary"><span>Shop {{ shop.name }}</span></a>
+        <button type="button" class="btn btn--outline" onclick="window.print();" style="margin-left: 8px;"><span>{{ 'gift_cards.issued.print_gift_card' | t }}</span></button>
+      </div>
+    </main>
+  </body>
+</html>

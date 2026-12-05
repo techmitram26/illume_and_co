@@ -1,0 +1,54 @@
+<section class="section lumen" data-lumen data-auto-on="{{ section.settings.auto_on }}" id="lumen-{{ section.id }}">
+  <div class="container lumen__grid">
+    <div class="lumen__copy">
+      {%- if section.settings.kicker != blank -%}<p class="eyebrow" data-reveal>{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="h2" data-split>{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p class="lead" data-reveal style="margin-top: 22px;">{{ section.settings.text }}</p>{%- endif -%}
+
+      <div class="lumen__switch" data-reveal>
+        <button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Turn the light on" data-lumen-toggle></button>
+        <span class="lumen__state" data-lumen-state data-on="{{ section.settings.on_label | escape }}" data-off="{{ section.settings.off_label | escape }}">{{ section.settings.off_label }}</span>
+      </div>
+
+      <div class="cct" data-reveal role="group" aria-label="Colour temperature">
+        <button type="button" class="cct__btn" data-cct="255, 196, 128" aria-pressed="true" style="--c: 255, 196, 128"><i></i>Warm 3000K</button>
+        <button type="button" class="cct__btn" data-cct="255, 236, 205" aria-pressed="false" style="--c: 255, 236, 205"><i></i>Neutral 4000K</button>
+        <button type="button" class="cct__btn" data-cct="214, 232, 255" aria-pressed="false" style="--c: 214, 232, 255"><i></i>Cool 6000K</button>
+      </div>
+
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="link-arrow" style="margin-top: 40px;" data-reveal>{{ section.settings.button_label }}{% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="lumen__visual" data-reveal="clip" style="--gx: {{ section.settings.glow_x }}%; --gy: {{ section.settings.glow_y }}%;">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 55vw, 100vw', alt: section.settings.heading }}
+      {%- else -%}
+        <img src="{{ 'illume-room-dining.jpg' | asset_url }}" alt="Dining room lit by a ring chandelier" width="1200" height="1200" loading="lazy">
+      {%- endif -%}
+      <span class="lumen__tint" aria-hidden="true"></span>
+      <span class="lumen__glow" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Light switch",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "3-in-1 colour temperature" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From daylight to candlelight, at a touch" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Most Illume fixtures switch between warm, neutral and cool white. Flip the switch and choose a mood to see how a room changes after dark." },
+    { "type": "image_picker", "id": "image", "label": "Room image" },
+    { "type": "range", "id": "glow_x", "label": "Glow position · horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+    { "type": "range", "id": "glow_y", "label": "Glow position · vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 24 },
+    { "type": "text", "id": "on_label", "label": "On label", "default": "Evening mode" },
+    { "type": "text", "id": "off_label", "label": "Off label", "default": "Daylight" },
+    { "type": "checkbox", "id": "auto_on", "label": "Switch on automatically when scrolled into view", "default": true },
+    { "type": "text", "id": "button_label", "label": "Link label", "default": "Shop 3-in-1 CCT lighting" },
+    { "type": "url", "id": "button_link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Light switch" }]
+}
+{% endschema %}

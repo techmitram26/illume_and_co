@@ -1,0 +1,28 @@
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">{{ section.settings.kicker }}</p>
+        <h2 class="h2">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    <div class="grid" style="--cols: 4" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related">
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        {%- for rec in recommendations.products -%}
+          {% render 'product-card', product: rec, index: forloop.index0 %}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Complete the look" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also love" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

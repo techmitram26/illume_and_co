@@ -1,0 +1,28 @@
+<div class="container auth">
+  <div id="LoginBox">
+    <h1 class="h2">{{ 'customer.login' | t }}</h1>
+    {%- form 'customer_login' -%}
+      {%- if form.errors -%}<div class="form-msg form-msg--error">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field"><label for="LoginEmail">Email</label><input type="email" name="customer[email]" id="LoginEmail" autocomplete="email" required></div>
+      {%- if form.password_needed -%}
+        <div class="field"><label for="LoginPassword">Password</label><input type="password" name="customer[password]" id="LoginPassword" autocomplete="current-password" required></div>
+        <p style="font-size: 13px;"><a href="#recover" onclick="document.getElementById('RecoverBox').hidden=false;document.getElementById('LoginBox').hidden=true;return false;" style="text-decoration: underline;">Forgot your password?</a></p>
+      {%- endif -%}
+      <button type="submit" class="btn btn--primary btn--full"><span>{{ 'customer.login' | t }}</span></button>
+    {%- endform -%}
+    <p class="auth__alt"><a href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a></p>
+  </div>
+  <div id="RecoverBox" hidden>
+    <h2 class="h2">Reset password</h2>
+    {%- form 'recover_customer_password' -%}
+      {%- if form.posted_successfully? -%}<p class="form-msg">We've emailed you a link to reset your password.</p>{%- endif -%}
+      {%- if form.errors -%}<div class="form-msg form-msg--error">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field"><label for="RecoverEmail">Email</label><input type="email" name="email" id="RecoverEmail" autocomplete="email" required></div>
+      <button type="submit" class="btn btn--primary btn--full"><span>Send reset link</span></button>
+    {%- endform -%}
+    <p class="auth__alt"><a href="#login" onclick="document.getElementById('RecoverBox').hidden=true;document.getElementById('LoginBox').hidden=false;return false;">Back to sign in</a></p>
+  </div>
+  {%- if shop.checkout.guest_login -%}
+    {%- form 'guest_login' -%}<button type="submit" class="btn btn--outline btn--full" style="margin-top: 20px;"><span>Continue as guest</span></button>{%- endform -%}
+  {%- endif -%}
+</div>

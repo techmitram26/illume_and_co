@@ -1,0 +1,13 @@
+<section class="nf">
+  <div class="hero__aura" aria-hidden="true" style="left:50%; top:50%;"></div>
+  <div class="container">
+    <div class="nf__num" data-reveal>404</div>
+    <h1 class="h2" data-split style="margin: 10px 0 20px;">This room is unlit.</h1>
+    <p class="lead" style="margin: 0 auto 34px;" data-reveal>The page you were looking for has moved or no longer exists.</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary" data-magnetic><span>Find your light</span>{% render 'icon', name: 'arrow' %}</a>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}
