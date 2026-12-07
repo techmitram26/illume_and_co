@@ -1,16 +1,28 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "settings": {}
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "style": "light",
+        "kicker": "Contact",
+        "heading": "We'd love to hear from you",
+        "text": "<p>Visit our Pune showroom, call, WhatsApp or send a message. Our lighting experts reply within one working day.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
     },
     "form": {
       "type": "contact-form",
-      "settings": {}
-    }
+      "settings": {
+        "kicker": "Get in touch",
+        "heading": "Let's light your space",
+        "text": "<p>Tell us about your space and we'll help you choose the right pieces.</p>",
+        "show_details": true,
+        "hours": "",
+        "show_topic": true
+      }
+    },
+    "main": { "type": "main-page", "settings": {} }
   },
-  "order": [
-    "main",
-    "form"
-  ]
+  "order": ["intro", "form", "main"]
 }

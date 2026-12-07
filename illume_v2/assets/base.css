@@ -760,3 +760,15 @@ html:not(.has-reveal) .split-word > span { transform: none; }
   .hscroll__track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 20px; }
   .room { scroll-snap-align: start; }
 }
+
+/* Contact */
+.contact__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.contact__list { display: grid; gap: 22px; margin: 36px 0 0; }
+.contact__list div { border-top: 1px solid var(--line-strong); padding-top: 14px; }
+.contact__list dt { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.contact__list dd { margin: 0; line-height: 1.6; }
+.contact__list a { text-decoration: underline; text-underline-offset: 3px; }
+.contact__map { display: inline-block; margin-top: 6px; }
+.contact__card { background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: clamp(24px, 4vw, 44px); box-shadow: 0 30px 60px -40px rgba(40, 28, 16, .35); }
+.contact__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .contact__grid, .contact__row { grid-template-columns: 1fr; } }
