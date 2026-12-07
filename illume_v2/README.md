@@ -32,7 +32,7 @@ cd illume_v2 && rm -f ../illume_v2.zip && zip -rq ../illume_v2.zip assets config
 - Sticky add-to-bag bar, a WhatsApp "Ask a lighting expert" button, and collapsible tabs.
 
 ## Setup checklist
-- **Logo:** Theme settings → Brand. If no logo is set, the theme shows the text wordmark `ILLUME & CO.`
+- **Logo:** Theme settings → Brand. If no logo is set, the theme uses the bundled Illume & Co SVG logos (brass on light, gold on dark) and the brass emblem as favicon.
 - **Menus:** the header uses `main-menu` (nested links become a mega menu). The footer uses `footer`. If the main menu is empty, the header shows built-in category links.
 - **Filters:** install or turn on Shopify **Search & Discovery** and add filters (Product type, Tag, Price). The collection filter drawer picks them up automatically.
 - **Motion:** Theme settings → Motion & 3D. All motion turns off for visitors whose device is set to reduce motion.

@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "style": "light",
+        "kicker": "About Illume & Co",
+        "heading": "The art of illumination",
+        "text": "<p>We curate decorative and architectural lighting that brings warmth, character and quiet distinction to homes and commercial spaces across India.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "style": "alt",
+        "reverse": false,
+        "fallback_image": "illume-room-living.jpg",
+        "show_float": true,
+        "kicker": "Our story",
+        "heading": "Light that holds the room",
+        "text": "<p>Illume & Co began with a simple belief: the right light changes how a space feels. Every chandelier, pendant, wall light and fan in our collection is chosen for its craft, its finish and the way it glows once it is switched on.</p>",
+        "bullets": "",
+        "button_label": "Explore the collection",
+        "button_link": "shopify://collections/all",
+        "button_whatsapp": false
+      }
+    },
+    "promise": {
+      "type": "image-with-text",
+      "settings": {
+        "style": "light",
+        "reverse": true,
+        "fallback_image": "illume-room-dining.jpg",
+        "show_float": false,
+        "kicker": "What we stand for",
+        "heading": "Chosen with care, delivered with care",
+        "text": "<p>We work with homeowners, architects and interior designers to find pieces that suit each space.</p>",
+        "bullets": "Curated designs across decorative and commercial lighting\n3-in-1 colour temperature options on selected pieces\nExpert advice before you buy\nCareful, insured delivery",
+        "button_label": "Talk to a lighting expert",
+        "button_link": "",
+        "button_whatsapp": true,
+        "whatsapp_message": "Hi Illume & Co, I'd like help choosing lighting."
+      }
+    },
+    "numbers": {
+      "type": "stats",
+      "settings": { "kicker": "Illume in numbers", "heading": "", "alt_bg": true },
+      "blocks": {
+        "s1": { "type": "stat", "settings": { "source": "all_products", "suffix": "+", "label": "Designs" } },
+        "s2": { "type": "stat", "settings": { "source": "product_types", "suffix": "", "label": "Categories" } },
+        "s3": { "type": "stat", "settings": { "source": "manual", "number": "2", "suffix": " yr", "label": "Warranty" } }
+      },
+      "block_order": ["s1", "s2", "s3"]
+    },
+    "content": { "type": "main-page", "settings": {} },
+    "cta": {
+      "type": "rich-text",
+      "settings": {
+        "style": "dark",
+        "kicker": "Visit or write to us",
+        "heading": "Let's light your space",
+        "text": "<p>Tell us about your project and we'll help you find the right pieces.</p>",
+        "button_label": "Contact us",
+        "button_link": "shopify://pages/contact"
+      }
+    }
+  },
+  "order": ["intro", "story", "promise", "numbers", "content", "cta"]
+}
