@@ -1,0 +1,8 @@
+{%- liquid
+  assign p = pages[handle]
+  if p.id != blank
+    echo p.url
+  else
+    echo routes.root_url | append: 'pages/' | append: handle
+  endif
+-%}

@@ -822,3 +822,21 @@
 
   window.Illume = Object.assign(I, { formatMoney, openCart, renderCart, toast });
 })();
+
+/* Product enquiry: open the panel, keep it open after posting, and publish tracking events */
+(() => {
+  const panel = document.querySelector('[data-enquiry]');
+  const open = () => { if (!panel) return; panel.open = true; panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  document.querySelectorAll('[data-enquiry-open]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(); }));
+  if (panel && /contact_posted=true/.test(location.search)) panel.open = true;
+  document.querySelectorAll('form[data-track]').forEach((form) => {
+    form.addEventListener('submit', () => {
+      const data = {};
+      form.querySelectorAll('input[type=hidden][name^="contact["], select[name^="contact["]').forEach((el) => {
+        data[el.name.slice(8, -1)] = el.value;
+      });
+      try { window.Shopify && Shopify.analytics && Shopify.analytics.publish(form.dataset.track, data); } catch (e) {}
+      (window.dataLayer = window.dataLayer || []).push({ event: form.dataset.track, ...data });
+    });
+  });
+})();

@@ -6,8 +6,17 @@
   if tags_down contains '3-in-1' or tags_down contains '3 in 1' or tags_down contains 'cct'
     assign has_cct = true
   endif
+  assign enquiry_mode = false
+  if tags_down contains 'enquiry' or tags_down contains 'enquire'
+    assign enquiry_mode = true
+  endif
+  if section.settings.oos_enquiry and product.available == false
+    assign enquiry_mode = true
+  endif
+  assign product_code = variant.sku | default: product.metafields.custom.product_code.value
+  assign m = product.metafields.custom
   assign wa = settings.store_whatsapp | remove: '+' | remove: ' '
-  assign wa_text = 'Hello Illume & Co., I am interested in ' | append: product.title | append: ' — ' | append: shop.url | append: product.url
+  assign wa_text = 'Hello Illume & Co., I am interested in ' | append: product.title | append: ' (' | append: product_code | append: ') — ' | append: shop.url | append: product.url
 -%}
 
 <section class="pdp" data-product id="product-{{ section.id }}">
@@ -62,13 +71,15 @@
               <div class="gallery__slide is-active">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
             {%- endif -%}
             <span class="card__glare" aria-hidden="true"></span>
-            <span class="gallery__glow" aria-hidden="true"></span>
+            {%- if section.settings.show_lit_toggle -%}<span class="gallery__glow" aria-hidden="true"></span>{%- endif -%}
           </div>
+          {%- if section.settings.show_lit_toggle -%}
           <div class="gallery__tools">
             <button type="button" class="gallery__tool" data-light-toggle aria-pressed="false" data-on="Light on" data-off="Preview lit">
               {% render 'icon', name: 'bulb' %}<span>Preview lit</span>
             </button>
           </div>
+          {%- endif -%}
           {%- if product.media.size > 1 -%}
             <div class="gallery__nav">
               <button type="button" data-gallery-prev aria-label="Previous image">{% render 'icon', name: 'arrow-left' %}</button>
@@ -82,16 +93,23 @@
       <div class="pdp__info">
         {%- if product.type != blank -%}<p class="pdp__type" data-reveal>{{ product.type }}</p>{%- endif -%}
         <h1 class="pdp__title" data-split>{{ product.title }}</h1>
-        <p class="pdp__sku" {% if variant.sku == blank %}hidden{% endif %}>Model · <span data-sku>{{ variant.sku }}</span></p>
+        <p class="pdp__sku" {% if product_code == blank %}hidden{% endif %}>Product code · <span data-sku>{{ product_code }}</span></p>
 
         <div class="pdp__price" data-reveal>
-          {% render 'price', product: product, variant: variant, large: true %}
+          {%- if enquiry_mode and section.settings.hide_price_enquiry -%}
+            <p class="pdp__enquiry-note">Price on enquiry</p>
+          {%- else -%}
+            {% render 'price', product: product, variant: variant, large: true %}
+          {%- endif -%}
           <p class="pdp__tax">
             {%- if cart.taxes_included -%}Inclusive of all taxes.{%- else -%}Taxes calculated at checkout.{%- endif -%}
             {%- if shop.shipping_policy.body != blank %} <a href="{{ shop.shipping_policy.url }}" style="text-decoration: underline;">Shipping</a>{% endif -%}
           </p>
         </div>
 
+        {%- if enquiry_mode -%}
+          <a href="#ProductEnquiry" class="btn btn--primary btn--full" data-enquiry-open><span>Enquire About This Product</span>{% render 'icon', name: 'arrow' %}</a>
+        {%- else -%}
         {%- form 'product', product, data-product-form: '', id: 'ProductForm' -%}
           <input type="hidden" name="id" value="{{ variant.id }}">
 
@@ -134,23 +152,40 @@
             </button>
           </div>
         {%- endform -%}
+        {%- endif -%}
 
         {%- if wa != blank -%}
           <a class="pdp__wa" href="https://wa.me/{{ wa }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener">
-            {% render 'icon', name: 'whatsapp' %}Ask a lighting expert
+            {% render 'icon', name: 'whatsapp' %}Ask on WhatsApp
           </a>
         {%- endif -%}
 
-        <div class="pdp__perks">
-          <div class="perk">{% render 'icon', name: 'shield' %}{{ section.settings.perk_1 }}</div>
-          <div class="perk">{% render 'icon', name: 'truck' %}{{ section.settings.perk_2 }}</div>
-          <div class="perk">{% render 'icon', name: 'pin' %}{{ section.settings.perk_3 }}</div>
-        </div>
+        {%- if section.settings.perk_1 != blank or section.settings.perk_2 != blank or section.settings.perk_3 != blank -%}
+          <div class="pdp__perks">
+            {%- if section.settings.perk_1 != blank -%}<div class="perk">{% render 'icon', name: 'shield' %}{{ section.settings.perk_1 }}</div>{%- endif -%}
+            {%- if section.settings.perk_2 != blank -%}<div class="perk">{% render 'icon', name: 'truck' %}{{ section.settings.perk_2 }}</div>{%- endif -%}
+            {%- if section.settings.perk_3 != blank -%}<div class="perk">{% render 'icon', name: 'pin' %}{{ section.settings.perk_3 }}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- capture spec_rows -%}
+          {%- if product_code != blank -%}<div><dt>Product code</dt><dd>{{ product_code }}</dd></div>{%- endif -%}
+          {%- if m.brand != blank -%}<div><dt>Brand</dt><dd>{{ m.brand.value }}</dd></div>{%- endif -%}
+          {%- if product.type != blank -%}<div><dt>Category</dt><dd>{{ product.type }}</dd></div>{%- endif -%}
+          {%- if m.material != blank -%}<div><dt>Material</dt><dd>{{ m.material.value }}</dd></div>{%- endif -%}
+          {%- if m.finish != blank -%}<div><dt>Finish / colour</dt><dd>{{ m.finish.value }}</dd></div>{%- endif -%}
+          {%- if m.dimensions != blank -%}<div><dt>Dimensions</dt><dd>{{ m.dimensions.value | newline_to_br }}</dd></div>{%- endif -%}
+          {%- if m.light_source != blank -%}<div><dt>Light source</dt><dd>{{ m.light_source.value }}</dd></div>{%- endif -%}
+          {%- if m.colour_temperature != blank -%}<div><dt>Colour temperature</dt><dd>{{ m.colour_temperature.value }}</dd></div>{%- endif -%}
+          {%- if m.specifications != blank -%}<div><dt>Specifications</dt><dd>{{ m.specifications.value | newline_to_br }}</dd></div>{%- endif -%}
+          <div><dt>Availability</dt><dd>{%- if enquiry_mode -%}Available on enquiry{%- elsif product.available -%}In stock{%- else -%}Out of stock{%- endif -%}</dd></div>
+        {%- endcapture -%}
+        <dl class="pdp__specs" data-reveal>{{ spec_rows }}</dl>
 
         <div class="pdp__accs">
           {%- if product.description != blank -%}
             <details class="acc" open>
-              <summary>Details &amp; specifications {% render 'icon', name: 'plus' %}</summary>
+              <summary>Description {% render 'icon', name: 'plus' %}</summary>
               <div class="acc__body rte">{{ product.description }}</div>
             </details>
           {%- endif -%}
@@ -163,17 +198,44 @@
               </div>
             </details>
           {%- endfor -%}
+          <details class="acc" id="ProductEnquiry" data-enquiry {% if enquiry_mode %}open{% endif %}>
+            <summary>{% if enquiry_mode %}Enquire about this product{% else %}Request product details{% endif %} {% render 'icon', name: 'plus' %}</summary>
+            <div class="acc__body">
+              {%- form 'contact', id: 'ProductEnquiryForm', class: 'enquiry-form', data-track: 'product_enquiry' -%}
+                {%- if form.posted_successfully? -%}
+                  <p class="form-msg">Thank you. We have your enquiry about {{ product.title }}.</p>
+                {%- elsif form.errors -%}
+                  <div class="form-msg form-msg--error">{{ form.errors | default_errors }}</div>
+                {%- endif -%}
+                <input type="hidden" name="contact[Enquiry type]" value="Product enquiry">
+                <input type="hidden" name="contact[Product]" value="{{ product.title | escape }}">
+                <input type="hidden" name="contact[Product code]" value="{{ product_code | escape }}">
+                <input type="hidden" name="contact[Product URL]" value="{{ request.origin }}{{ product.url }}">
+                <p class="enquiry-form__about">{{ product.title }}{% if product_code != blank %} · {{ product_code }}{% endif %}</p>
+                <div class="contact__row">
+                  <div class="field"><label for="EnqName-{{ section.id }}">Name</label><input id="EnqName-{{ section.id }}" type="text" name="contact[name]" autocomplete="name" required></div>
+                  <div class="field"><label for="EnqPhone-{{ section.id }}">Phone</label><input id="EnqPhone-{{ section.id }}" type="tel" name="contact[phone]" autocomplete="tel"></div>
+                </div>
+                <div class="field"><label for="EnqEmail-{{ section.id }}">Email</label><input id="EnqEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required></div>
+                <div class="field"><label for="EnqQty-{{ section.id }}">Quantity needed</label><input id="EnqQty-{{ section.id }}" type="number" min="1" name="contact[Quantity]" value="1"></div>
+                <div class="field"><label for="EnqBody-{{ section.id }}">Message</label><textarea id="EnqBody-{{ section.id }}" name="contact[body]" rows="4"></textarea></div>
+                <button type="submit" class="btn btn--primary"><span>Send enquiry</span>{% render 'icon', name: 'arrow' %}</button>
+              {%- endform -%}
+            </div>
+          </details>
         </div>
       </div>
     </div>
   </div>
 
+  {%- unless enquiry_mode -%}
   <div class="sticky-buy" data-sticky-buy aria-hidden="true">
     {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
     <span class="sticky-buy__title">{{ product.title }}</span>
     <strong data-sticky-price>{{ variant.price | money }}</strong>
     <button type="button" class="btn btn--primary" data-sticky-submit tabindex="-1"><span>{{ 'products.add_to_cart' | t }}</span></button>
   </div>
+  {%- endunless -%}
 </section>
 
 <script type="application/ld+json">
@@ -206,17 +268,24 @@
   "name": "Product page",
   "settings": [
     { "type": "checkbox", "id": "show_cct", "label": "Show light colour picker on 3-in-1 CCT products", "default": true, "info": "Shown when the product has a tag containing 3-in-1 or CCT. The choice is saved on the order line." },
-    { "type": "text", "id": "perk_1", "label": "Perk 1", "default": "2-year fixture warranty" },
-    { "type": "text", "id": "perk_2", "label": "Perk 2", "default": "Insured, fragile-safe delivery" },
-    { "type": "text", "id": "perk_3", "label": "Perk 3", "default": "See it live in our Pune showroom" }
+    { "type": "header", "content": "Purchase or enquiry" },
+    { "type": "paragraph", "content": "Products tagged 'enquiry' show an Enquire button instead of Add to cart. The enquiry includes the product name and code." },
+    { "type": "checkbox", "id": "oos_enquiry", "label": "Out-of-stock products become enquiry-based", "default": true },
+    { "type": "checkbox", "id": "hide_price_enquiry", "label": "Hide price on enquiry-based products", "default": false },
+    { "type": "checkbox", "id": "show_lit_toggle", "label": "Show 'Preview lit' glow toggle", "default": false },
+    { "type": "header", "content": "Specifications" },
+    { "type": "paragraph", "content": "Shown from product metafields when filled in: custom.brand, custom.material, custom.finish, custom.dimensions, custom.light_source, custom.colour_temperature, custom.specifications. Product code comes from the SKU." },
+    { "type": "text", "id": "perk_1", "label": "Perk 1", "info": "Only add confirmed policies, e.g. warranty or delivery terms." },
+    { "type": "text", "id": "perk_2", "label": "Perk 2" },
+    { "type": "text", "id": "perk_3", "label": "Perk 3" }
   ],
   "blocks": [
     {
       "type": "collapsible",
       "name": "Collapsible tab",
       "settings": [
-        { "type": "text", "id": "title", "label": "Heading", "default": "Delivery & installation" },
-        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Every fixture ships insured and packed for fragile transit. Installation support is available in Pune.</p>" },
+        { "type": "text", "id": "title", "label": "Heading", "default": "Care" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Switch off and let the fixture cool before cleaning. Wipe with a soft, dry cloth.</p>" },
         { "type": "page", "id": "page", "label": "Content from page" }
       ]
     }

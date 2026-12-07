@@ -14,7 +14,7 @@
             <div><dt>Call</dt><dd><a href="tel:{{ phone_digits }}">{{ settings.store_phone }}</a></dd></div>
           {%- endif -%}
           {%- if settings.store_whatsapp != blank -%}
-            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/{{ settings.store_whatsapp }}" target="_blank" rel="noopener">Chat with a lighting expert</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/{{ settings.store_whatsapp }}" target="_blank" rel="noopener">Chat on WhatsApp</a></dd></div>
           {%- endif -%}
           {%- if settings.store_email != blank -%}
             <div><dt>Email</dt><dd><a href="mailto:{{ settings.store_email }}">{{ settings.store_email }}</a></dd></div>
@@ -30,7 +30,19 @@
     </div>
 
     <div class="contact__card" data-reveal>
-      {%- form 'contact', id: 'ContactForm' -%}
+      {%- liquid
+        assign is_project = false
+        if section.settings.form_type == 'project'
+          assign is_project = true
+        endif
+        assign track = 'contact_enquiry'
+        if is_project
+          assign track = 'project_enquiry'
+        endif
+        assign form_id = 'ContactForm-' | append: section.id
+      -%}
+      {%- form 'contact', id: form_id, data-track: track -%}
+        <input type="hidden" name="contact[Enquiry type]" value="{% if is_project %}Project enquiry{% else %}General enquiry{% endif %}">
         {%- if form.posted_successfully? -%}
           <p class="form-msg">Thank you. We'll be in touch shortly.</p>
         {%- elsif form.errors -%}
@@ -41,18 +53,45 @@
           <div class="field"><label for="ContactPhone">Phone</label><input id="ContactPhone" type="tel" name="contact[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
         </div>
         <div class="field"><label for="ContactEmail">Email</label><input id="ContactEmail" type="email" name="contact[email]" value="{{ form.email }}" required autocomplete="email"></div>
-        {%- if section.settings.show_topic -%}
+        {%- if is_project -%}
+          <div class="contact__row">
+            <div class="field"><label for="Role-{{ section.id }}">Professional role</label>
+              <div class="field__select"><select id="Role-{{ section.id }}" name="contact[Professional role]">
+                <option>Architect</option><option>Interior designer</option><option>Developer</option><option>Project buyer</option><option>Homeowner</option><option>Other</option>
+              </select>{% render 'icon', name: 'chevron' %}</div>
+            </div>
+            <div class="field"><label for="PType-{{ section.id }}">Project type</label>
+              <div class="field__select"><select id="PType-{{ section.id }}" name="contact[Project type]">
+                <option>Residential</option><option>Commercial</option><option>Hospitality</option><option>Retail</option><option>Other</option>
+              </select>{% render 'icon', name: 'chevron' %}</div>
+            </div>
+          </div>
+          <div class="field"><label for="PLoc-{{ section.id }}">Project location</label><input id="PLoc-{{ section.id }}" type="text" name="contact[Project location]"></div>
+          <fieldset class="field chips">
+            <legend>Product / category interest</legend>
+            {%- assign cats = 'Wall Lights,Chandeliers,Pendant Lights,Ceiling Lights,Table Lamps,Fans & Fan Lights' | split: ',' -%}
+            {%- for c in cats -%}
+              <label class="chip"><input type="checkbox" name="contact[Interest {{ forloop.index }}]" value="{{ c }}"><span>{{ c }}</span></label>
+            {%- endfor -%}
+          </fieldset>
+        {%- elsif section.settings.show_topic -%}
           <div class="field"><label for="ContactTopic">I'm interested in</label>
+            <div class="field__select">
             <select id="ContactTopic" name="contact[topic]">
-              <option>Lighting for my home</option>
+              <option>A product</option>
+              <option>A residential project</option>
               <option>A commercial project</option>
-              <option>Architect / designer trade</option>
               <option>An existing order</option>
               <option>Something else</option>
             </select>
+            {% render 'icon', name: 'chevron' %}
+            </div>
           </div>
         {%- endif -%}
         <div class="field"><label for="ContactBody">Message</label><textarea id="ContactBody" name="contact[body]" rows="5">{{ form.body }}</textarea></div>
+        {%- if is_project == false and section.settings.project_link_label != blank -%}
+          <p class="contact__alt"><a href="{% render 'page-url', handle: 'architects-designers' %}">{{ section.settings.project_link_label }}</a></p>
+        {%- endif -%}
         <button type="submit" class="btn btn--primary" data-magnetic><span>Send message</span>{% render 'icon', name: 'arrow' %}</button>
       {%- endform -%}
     </div>
@@ -68,6 +107,8 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell us about your space and we'll help you choose the right pieces.</p>" },
     { "type": "checkbox", "id": "show_details", "label": "Show contact details", "info": "Phone, WhatsApp, email and address come from Theme settings → Contact.", "default": true },
     { "type": "textarea", "id": "hours", "label": "Opening hours" },
+    { "type": "select", "id": "form_type", "label": "Form type", "options": [{ "value": "general", "label": "General enquiry" }, { "value": "project", "label": "Project enquiry (architects & designers)" }], "default": "general" },
+    { "type": "text", "id": "project_link_label", "label": "Project enquiry link label", "default": "Enquiring about a project? Use the project form", "info": "Shown on general forms. Links to the page with handle architects-designers." },
     { "type": "checkbox", "id": "show_topic", "label": "Show 'interested in' dropdown", "default": true }
   ],
   "presets": [{ "name": "Contact form" }]

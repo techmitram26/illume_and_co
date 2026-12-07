@@ -2,100 +2,79 @@
   "sections": {
     "hero": {
       "type": "hero-3d",
-      "settings": {}
-    },
-    "marquee": {
-      "type": "marquee",
       "settings": {
-        "speed": 40
-      },
-      "blocks": {
-        "word_1": {
-          "type": "text",
-          "settings": {
-            "text": "Chandeliers"
-          }
-        },
-        "word_2": {
-          "type": "text",
-          "settings": {
-            "text": "Pendants",
-            "outline": true
-          }
-        },
-        "word_3": {
-          "type": "text",
-          "settings": {
-            "text": "Wall lights"
-          }
-        },
-        "word_4": {
-          "type": "text",
-          "settings": {
-            "text": "Fandeliers",
-            "outline": true
-          }
-        },
-        "word_5": {
-          "type": "text",
-          "settings": {
-            "text": "Ceiling lights"
-          }
-        },
-        "word_6": {
-          "type": "text",
-          "settings": {
-            "text": "Table lamps",
-            "outline": true
-          }
-        }
-      },
-      "block_order": [
-        "word_1",
-        "word_2",
-        "word_3",
-        "word_4",
-        "word_5",
-        "word_6"
-      ]
+        "button_1_label": "Explore Lighting",
+        "button_1_link": "shopify://collections/all",
+        "button_2_label": "Enquire for a Project",
+        "button_2_link": "shopify://pages/architects-designers"
+      }
+    },
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "style": "light",
+        "kicker": "Illume & Co.",
+        "heading": "A curated destination for lighting",
+        "text": "<p>Illume & Co. brings together architectural and decorative lighting from selected brands and manufacturers, chosen for the character and atmosphere it brings to a space.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
     },
     "categories": {
       "type": "category-tiles",
-      "settings": {},
+      "settings": {
+        "kicker": "Explore lighting",
+        "heading": "Six ways to light a space",
+        "link_label": "View all lighting",
+        "alt_bg": true
+      },
       "blocks": {
         "tile_1": {
           "type": "tile",
           "settings": {
-            "title": "Chandeliers",
-            "product_type": "Chandeliers"
+            "title": "Wall Lights",
+            "handle": "wall-lights",
+            "product_type": "Wall Lights"
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
-            "title": "Fandeliers",
-            "product_type": "Fandelier"
+            "title": "Chandeliers",
+            "handle": "chandeliers",
+            "product_type": "Chandeliers"
           }
         },
         "tile_3": {
           "type": "tile",
           "settings": {
-            "title": "Ceiling lights",
-            "product_type": "Ceiling Lights"
+            "title": "Pendant Lights",
+            "handle": "pendant-lights",
+            "product_type": "Pendant Lights"
           }
         },
         "tile_4": {
           "type": "tile",
           "settings": {
-            "title": "Wall lights",
-            "product_type": "Wall Lights"
+            "title": "Ceiling Lights",
+            "handle": "ceiling-lights",
+            "product_type": "Ceiling Lights"
           }
         },
         "tile_5": {
           "type": "tile",
           "settings": {
-            "title": "Pendants",
-            "product_type": "Pendant Lights"
+            "title": "Table Lamps",
+            "handle": "table-lamps",
+            "product_type": "Table Lamps"
+          }
+        },
+        "tile_6": {
+          "type": "tile",
+          "settings": {
+            "title": "Fans & Fan Lights",
+            "handle": "fans-fan-lights",
+            "product_type": "Fandelier"
           }
         }
       },
@@ -104,133 +83,71 @@
         "tile_2",
         "tile_3",
         "tile_4",
-        "tile_5"
+        "tile_5",
+        "tile_6"
       ]
     },
-    "bestsellers": {
+    "featured": {
       "type": "featured-products",
       "settings": {
         "limit": 8,
-        "columns": 4
+        "columns": 4,
+        "kicker": "Featured",
+        "heading": "Selected pieces",
+        "link_label": "View all lighting"
       }
     },
-    "lumen": {
-      "type": "light-switch",
-      "settings": {}
-    },
-    "orbit": {
-      "type": "product-orbit",
-      "settings": {
-        "limit": 10
-      }
-    },
-    "rooms": {
-      "type": "rooms-scroll",
-      "settings": {},
-      "blocks": {
-        "room_1": {
-          "type": "room",
-          "settings": {
-            "title": "Living room",
-            "tag": "Living Room"
-          }
-        },
-        "room_2": {
-          "type": "room",
-          "settings": {
-            "title": "Dining room",
-            "tag": "Dining Room"
-          }
-        },
-        "room_3": {
-          "type": "room",
-          "settings": {
-            "title": "Bedroom",
-            "tag": "Bedroom"
-          }
-        },
-        "room_4": {
-          "type": "room",
-          "settings": {
-            "title": "Staircase & foyer",
-            "tag": "Staircase & Foyer"
-          }
-        },
-        "room_5": {
-          "type": "room",
-          "settings": {
-            "title": "Kitchen island",
-            "tag": "Kitchen Island"
-          }
-        }
-      },
-      "block_order": [
-        "room_1",
-        "room_2",
-        "room_3",
-        "room_4",
-        "room_5"
-      ]
-    },
-    "stats": {
-      "type": "stats",
-      "settings": {},
-      "blocks": {
-        "stat_1": {
-          "type": "stat",
-          "settings": {
-            "source": "all_products",
-            "label": "Designs in the collection"
-          }
-        },
-        "stat_2": {
-          "type": "stat",
-          "settings": {
-            "source": "tag",
-            "match": "3-in-1 CCT",
-            "label": "Fixtures with 3-in-1 colour temperature"
-          }
-        },
-        "stat_3": {
-          "type": "stat",
-          "settings": {
-            "source": "product_types",
-            "label": "Categories, from chandeliers to fandeliers"
-          }
-        },
-        "stat_4": {
-          "type": "stat",
-          "settings": {
-            "source": "manual",
-            "number": "2",
-            "suffix": "yr",
-            "label": "Comprehensive fixture warranty"
-          }
-        }
-      },
-      "block_order": [
-        "stat_1",
-        "stat_2",
-        "stat_3",
-        "stat_4"
-      ]
-    },
-    "showroom": {
+    "architects": {
       "type": "image-with-text",
       "settings": {
-        "fallback_image": "illume-room-foyer.jpg"
+        "style": "dark",
+        "reverse": false,
+        "fallback_image": "illume-room-living.jpg",
+        "show_float": false,
+        "kicker": "For architects & designers",
+        "heading": "Lighting options for considered projects",
+        "text": "<p>Share your project and the categories you are considering, and we will send product options and details.</p>",
+        "bullets": "",
+        "button_label": "Project enquiry",
+        "button_link": "shopify://pages/architects-designers",
+        "button_whatsapp": false
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "style": "light",
+        "reverse": true,
+        "fallback_image": "illume-room-dining.jpg",
+        "show_float": false,
+        "kicker": "Our story",
+        "heading": "Designed to elevate",
+        "text": "<p>We believe the right light changes how a room feels. Every piece in our collection is selected for its design, finish and the atmosphere it creates.</p>",
+        "bullets": "",
+        "button_label": "Read our story",
+        "button_link": "shopify://pages/about-us",
+        "button_whatsapp": false
+      }
+    },
+    "enquire": {
+      "type": "rich-text",
+      "settings": {
+        "style": "alt",
+        "kicker": "Enquire",
+        "heading": "Looking for a product, or lighting for a project?",
+        "text": "<p>Send a product enquiry or tell us about your project.</p>",
+        "button_label": "Contact us",
+        "button_link": "shopify://pages/contact"
       }
     }
   },
   "order": [
     "hero",
-    "marquee",
+    "intro",
     "categories",
-    "bestsellers",
-    "lumen",
-    "orbit",
-    "rooms",
-    "stats",
-    "showroom"
+    "featured",
+    "architects",
+    "story",
+    "enquire"
   ]
 }

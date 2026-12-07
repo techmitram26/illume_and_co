@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "style": "light",
+        "kicker": "Projects / Inspiration",
+        "heading": "Light in real spaces",
+        "text": "<p>A selection of installations featuring lighting from our collection.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "gallery": {
+      "type": "project-gallery",
+      "settings": {
+        "kicker": "",
+        "heading": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "enquire": {
+      "type": "rich-text",
+      "settings": {
+        "style": "alt",
+        "kicker": "Your project",
+        "heading": "Planning a project?",
+        "text": "<p>Send us the details and the categories you are considering.</p>",
+        "button_label": "Project enquiry",
+        "button_link": "shopify://pages/architects-designers"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "gallery",
+    "main",
+    "enquire"
+  ]
+}

@@ -6,7 +6,7 @@
         "style": "light",
         "kicker": "Contact",
         "heading": "We'd love to hear from you",
-        "text": "<p>Visit our Pune showroom, call, WhatsApp or send a message. Our lighting experts reply within one working day.</p>",
+        "text": "<p>Call, WhatsApp or send us a message about a product or a project.</p>",
         "button_label": "",
         "button_link": ""
       }
@@ -19,10 +19,18 @@
         "text": "<p>Tell us about your space and we'll help you choose the right pieces.</p>",
         "show_details": true,
         "hours": "",
-        "show_topic": true
+        "show_topic": true,
+        "project_link_label": "Enquiring about a project? Use the project form"
       }
     },
-    "main": { "type": "main-page", "settings": {} }
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    }
   },
-  "order": ["intro", "form", "main"]
+  "order": [
+    "intro",
+    "form",
+    "main"
+  ]
 }

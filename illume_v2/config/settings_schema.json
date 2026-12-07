@@ -20,24 +20,24 @@
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "color_bg", "label": "Background (ivory)", "default": "#F4EFE7" },
-      { "type": "color", "id": "color_bg_alt", "label": "Alternate background (sand)", "default": "#EAE2D5" },
-      { "type": "color", "id": "color_ink", "label": "Text (espresso)", "default": "#1E1A16" },
-      { "type": "color", "id": "color_muted", "label": "Muted text (taupe)", "default": "#7D7366" },
-      { "type": "color", "id": "color_accent", "label": "Accent (muted gold)", "default": "#B69A70" },
-      { "type": "color", "id": "color_accent_light", "label": "Accent highlight (champagne)", "default": "#E3CFA8" },
-      { "type": "color", "id": "color_dark", "label": "Dark sections (charcoal)", "default": "#14110E" }
+      { "type": "color", "id": "color_bg", "label": "Background (ivory)", "default": "#F3EEE4" },
+      { "type": "color", "id": "color_bg_alt", "label": "Alternate background (sand)", "default": "#E9E2D4" },
+      { "type": "color", "id": "color_ink", "label": "Text (charcoal)", "default": "#22231F" },
+      { "type": "color", "id": "color_muted", "label": "Muted text (stone)", "default": "#77766D" },
+      { "type": "color", "id": "color_accent", "label": "Accent (antique champagne)", "default": "#B69A68" },
+      { "type": "color", "id": "color_accent_light", "label": "Accent highlight (champagne)", "default": "#D9C7A3" },
+      { "type": "color", "id": "color_dark", "label": "Dark sections (deep forest)", "default": "#17251D" }
     ]
   },
   {
     "name": "Motion & 3D",
     "settings": [
       { "type": "paragraph", "content": "All motion turns off automatically for visitors who ask their device for reduced motion." },
-      { "type": "checkbox", "id": "enable_loader", "label": "Show intro curtain (first visit per session)", "default": true },
-      { "type": "checkbox", "id": "enable_cursor", "label": "Show light-glow cursor (desktop)", "default": true },
+      { "type": "checkbox", "id": "enable_loader", "label": "Show intro curtain (first visit per session)", "default": false },
+      { "type": "checkbox", "id": "enable_cursor", "label": "Show light-glow cursor (desktop)", "default": false },
       { "type": "checkbox", "id": "enable_tilt", "label": "3D tilt on product cards and images", "default": true },
       { "type": "checkbox", "id": "enable_reveal", "label": "Reveal sections on scroll", "default": true },
-      { "type": "checkbox", "id": "enable_grain", "label": "Subtle film grain texture", "default": true }
+      { "type": "checkbox", "id": "enable_grain", "label": "Subtle film grain texture", "default": false }
     ]
   },
   {
@@ -59,8 +59,8 @@
         { "value": "drawer", "label": "Drawer" },
         { "value": "page", "label": "Page" }
       ] },
-      { "type": "text", "id": "cart_note", "label": "Drawer note", "default": "Insured, fragile-safe delivery across India. Taxes calculated at checkout." },
-      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (in store currency, 0 to hide)", "default": 5000 }
+      { "type": "text", "id": "cart_note", "label": "Drawer note", "default": "Taxes calculated at checkout." },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (in store currency, 0 to hide)", "default": 0 }
     ]
   },
   {

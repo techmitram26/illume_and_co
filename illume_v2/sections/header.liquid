@@ -60,12 +60,27 @@
             </li>
           {%- endfor -%}
         {%- else -%}
-          <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}/types?q=Chandeliers"><span>Chandeliers</span></a></li>
-          <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}/types?q=Pendant+Lights"><span>Pendants</span></a></li>
-          <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}/types?q=Wall+Lights"><span>Wall lights</span></a></li>
-          <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}/types?q=Ceiling+Lights"><span>Ceiling</span></a></li>
-          <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}/types?q=Fandelier"><span>Fandeliers</span></a></li>
-          <li class="nav__item"><a class="nav__link" href="{{ routes.all_products_collection_url }}"><span>Shop all</span></a></li>
+          {%- assign brief_cats = 'Wall Lights|wall-lights|Wall Lights,Chandeliers|chandeliers|Chandeliers,Pendant Lights|pendant-lights|Pendant Lights,Ceiling Lights|ceiling-lights|Ceiling Lights,Table Lamps|table-lamps|Table Lamps,Fans & Fan Lights|fans-fan-lights|Fandelier' | split: ',' -%}
+          {%- assign brief_pages = 'Our Story|about-us,Projects / Inspiration|projects,For Architects & Designers|architects-designers,Contact|contact' | split: ',' -%}
+          <li class="nav__item has-mega">
+            <a href="{{ routes.collections_url }}" class="nav__link" aria-haspopup="true" aria-expanded="false"><span>Shop Lighting</span>{% render 'icon', name: 'chevron' %}</a>
+            <div class="mega">
+              <div class="mega__inner container">
+                <div class="mega__cols">
+                  {%- for row in brief_cats -%}
+                    {%- assign parts = row | split: '|' -%}
+                    <div class="mega__col" style="--i: {{ forloop.index0 }}">
+                      <a href="{% render 'category-url', handle: parts[1], type: parts[2] %}" class="mega__heading">{{ parts[0] }}</a>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          </li>
+          {%- for row in brief_pages -%}
+            {%- assign parts = row | split: '|' -%}
+            <li class="nav__item"><a class="nav__link" href="{% render 'page-url', handle: parts[1] %}"><span>{{ parts[0] }}</span></a></li>
+          {%- endfor -%}
         {%- endif -%}
       </ul>
     </nav>
@@ -109,12 +124,23 @@
         </li>
       {%- endfor -%}
     {%- else -%}
-      <li style="--i: 0"><a href="{{ routes.collections_url }}/types?q=Chandeliers">Chandeliers</a></li>
-      <li style="--i: 1"><a href="{{ routes.collections_url }}/types?q=Pendant+Lights">Pendants</a></li>
-      <li style="--i: 2"><a href="{{ routes.collections_url }}/types?q=Wall+Lights">Wall lights</a></li>
-      <li style="--i: 3"><a href="{{ routes.collections_url }}/types?q=Ceiling+Lights">Ceiling</a></li>
-      <li style="--i: 4"><a href="{{ routes.collections_url }}/types?q=Fandelier">Fandeliers</a></li>
-      <li style="--i: 5"><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+      {%- assign brief_cats = 'Wall Lights|wall-lights|Wall Lights,Chandeliers|chandeliers|Chandeliers,Pendant Lights|pendant-lights|Pendant Lights,Ceiling Lights|ceiling-lights|Ceiling Lights,Table Lamps|table-lamps|Table Lamps,Fans & Fan Lights|fans-fan-lights|Fandelier' | split: ',' -%}
+      {%- assign brief_pages = 'Our Story|about-us,Projects / Inspiration|projects,For Architects & Designers|architects-designers,Contact|contact' | split: ',' -%}
+      <li style="--i: 0">
+        <details>
+          <summary><span>Shop Lighting</span>{% render 'icon', name: 'plus' %}</summary>
+          <ul>
+            {%- for row in brief_cats -%}
+              {%- assign parts = row | split: '|' -%}
+              <li><a href="{% render 'category-url', handle: parts[1], type: parts[2] %}">{{ parts[0] }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </details>
+      </li>
+      {%- for row in brief_pages -%}
+        {%- assign parts = row | split: '|' -%}
+        <li style="--i: {{ forloop.index }}"><a href="{% render 'page-url', handle: parts[1] %}">{{ parts[0] }}</a></li>
+      {%- endfor -%}
     {%- endif -%}
   </ul>
   <div class="mobile-menu__foot">

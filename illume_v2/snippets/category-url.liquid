@@ -1,0 +1,12 @@
+{%- comment -%}
+  URL for one of the six primary categories. Uses the collection with `handle`
+  when it exists, otherwise falls back to a product-type listing.
+{%- endcomment -%}
+{%- liquid
+  assign c = collections[handle]
+  if c.id != blank
+    echo c.url
+  else
+    echo type | url_param_escape | prepend: '/collections/types?q='
+  endif
+-%}

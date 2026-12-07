@@ -4,13 +4,6 @@
       "type": "main-product",
       "settings": {},
       "blocks": {
-        "tab_1": {
-          "type": "collapsible",
-          "settings": {
-            "title": "Delivery & installation",
-            "content": "<p>Every fixture ships insured and packed for fragile transit across India. Installation support is available in Pune.</p>"
-          }
-        },
         "tab_2": {
           "type": "collapsible",
           "settings": {
@@ -20,7 +13,6 @@
         }
       },
       "block_order": [
-        "tab_1",
         "tab_2"
       ]
     },
