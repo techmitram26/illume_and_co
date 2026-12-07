@@ -60,7 +60,7 @@
             </li>
           {%- endfor -%}
         {%- else -%}
-          {%- assign brief_cats = 'Wall Lights|wall-lights|Wall Lights,Chandeliers|chandeliers|Chandeliers,Pendant Lights|pendant-lights|Pendant Lights,Ceiling Lights|ceiling-lights|Ceiling Lights,Table Lamps|table-lamps|Table Lamps,Fans & Fan Lights|fans-fan-lights|Fandelier' | split: ',' -%}
+          {%- assign brief_cats = 'Wall Lights|wall-lights|Wall Lights,Chandeliers|chandeliers|Chandeliers,Pendant Lights|pendant|Pendant Lights,Ceiling Lights|ceiling-lights|Ceiling Lights,Table Lamps|table-lamps|Table Lamps,Fans & Fan Lights|fans-fandelier|Fandelier' | split: ',' -%}
           {%- assign brief_pages = 'Our Story|about-us,Projects / Inspiration|projects,For Architects & Designers|architects-designers,Contact|contact' | split: ',' -%}
           <li class="nav__item has-mega">
             <a href="{{ routes.collections_url }}" class="nav__link" aria-haspopup="true" aria-expanded="false"><span>Shop Lighting</span>{% render 'icon', name: 'chevron' %}</a>
@@ -124,7 +124,7 @@
         </li>
       {%- endfor -%}
     {%- else -%}
-      {%- assign brief_cats = 'Wall Lights|wall-lights|Wall Lights,Chandeliers|chandeliers|Chandeliers,Pendant Lights|pendant-lights|Pendant Lights,Ceiling Lights|ceiling-lights|Ceiling Lights,Table Lamps|table-lamps|Table Lamps,Fans & Fan Lights|fans-fan-lights|Fandelier' | split: ',' -%}
+      {%- assign brief_cats = 'Wall Lights|wall-lights|Wall Lights,Chandeliers|chandeliers|Chandeliers,Pendant Lights|pendant|Pendant Lights,Ceiling Lights|ceiling-lights|Ceiling Lights,Table Lamps|table-lamps|Table Lamps,Fans & Fan Lights|fans-fandelier|Fandelier' | split: ',' -%}
       {%- assign brief_pages = 'Our Story|about-us,Projects / Inspiration|projects,For Architects & Designers|architects-designers,Contact|contact' | split: ',' -%}
       <li style="--i: 0">
         <details>

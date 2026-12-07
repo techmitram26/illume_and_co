@@ -40,15 +40,15 @@ cd illume_v2 && rm -f ../illume_v2.zip && zip -rq ../illume_v2.zip assets config
 - Tag and product-type counts in Animated numbers look at the first 250 products.
 
 ## Brief setup (ILLUME.pdf)
-**Collections:** create six smart collections with these handles. The menu, homepage and Architects page link to them, and fall back to product-type pages until they exist.
+**Collections:** the six collections use these handles (already created in the store). The menu, homepage and Architects page link to them, and fall back to product-type pages until they exist.
 | Collection | Handle | Suggested rule |
 |---|---|---|
 | Wall Lights | `wall-lights` | Type = Wall Lights |
 | Chandeliers | `chandeliers` | Type = Chandeliers |
-| Pendant Lights | `pendant-lights` | Type = Pendant Lights |
+| Pendant Lights | `pendant` | Type = Pendant Lights |
 | Ceiling Lights | `ceiling-lights` | Type = Ceiling Lights |
 | Table Lamps | `table-lamps` | Type = Table Lamps |
-| Fans & Fan Lights | `fans-fan-lights` | Type = Fandelier, Fans or Fan (any condition) |
+| Fans & Fan Lights | `fans-fandelier` | Type = Fandelier, Fans or Fan (any condition) |
 
 **Pages:** create these pages and pick the template.
 | Page | Handle | Template |
