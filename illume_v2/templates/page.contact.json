@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
@@ -19,12 +28,14 @@
         "text": "<p>Tell us about your space and we'll help you choose the right pieces.</p>",
         "show_details": true,
         "hours": "",
-        "show_topic": true,
-        "project_link_label": "Enquiring about a project? Use the project form"
+        "form_type": "general",
+        "project_link_label": "Enquiring about a project? Use the project form",
+        "show_topic": true
       }
     },
     "main": {
       "type": "main-page",
+      "disabled": true,
       "settings": {}
     }
   },

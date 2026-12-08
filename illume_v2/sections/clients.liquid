@@ -1,0 +1,82 @@
+{%- liquid
+  assign groups = 'brands,interiors' | split: ','
+-%}
+<section class="section{% if section.settings.alt_bg %} section--alt{% endif %} clients">
+  <div class="container">
+    <div class="section-head" style="justify-content: center; text-align: center;">
+      <div class="section-head__text">
+        {%- if section.settings.kicker != blank -%}<p class="eyebrow" data-reveal style="justify-content: center">{{ section.settings.kicker }}</p>{%- endif -%}
+        <h2 class="h2" data-split>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p class="lead muted" data-reveal style="margin-inline: auto">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+    </div>
+
+    {%- for g in groups -%}
+      {%- assign group_count = 0 -%}
+      {%- for block in section.blocks -%}{%- if block.settings.group == g -%}{%- assign group_count = group_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      {%- if group_count > 0 -%}
+        <div class="clients__group">
+          {%- if g == 'brands' -%}
+            {%- assign label = section.settings.brands_label -%}
+          {%- else -%}
+            {%- assign label = section.settings.interiors_label -%}
+          {%- endif -%}
+          {%- if label != blank -%}<h3 class="clients__label" data-reveal>{{ label }}</h3>{%- endif -%}
+          <ul class="clients__grid" role="list">
+            {%- assign n = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.group != g -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                assign has_logo = false
+                if block.settings.image != blank or block.settings.asset != blank
+                  assign has_logo = true
+                endif
+                assign n = n | plus: 1
+              -%}
+              <li class="client{% if has_logo %} client--logo{% else %} client--name{% endif %}" data-reveal style="--i: {{ n }};{% if has_logo %} --client-bg: {{ block.settings.bg }};{% endif %}" {{ block.shopify_attributes }}>
+                {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="client__inner" target="_blank" rel="noopener">{%- else -%}<div class="client__inner">{%- endif -%}
+                  {%- if block.settings.image != blank -%}
+                    {{ block.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240, 400, 640', sizes: '240px', alt: block.settings.name, class: 'client__img' }}
+                  {%- elsif block.settings.asset != blank -%}
+                    <img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.name | escape }}" class="client__img" loading="lazy" width="640" height="400">
+                  {%- else -%}
+                    <span class="client__name">{{ block.settings.name }}</span>
+                  {%- endif -%}
+                {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Clients",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Our clients" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trusted and loved by" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "brands_label", "label": "Brands group heading", "default": "Brands" },
+    { "type": "text", "id": "interiors_label", "label": "Interiors group heading", "default": "Interiors & architects" },
+    { "type": "checkbox", "id": "alt_bg", "label": "Alternate background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "client",
+      "name": "Client",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Client name" },
+        { "type": "select", "id": "group", "label": "Group", "options": [{ "value": "brands", "label": "Brands" }, { "value": "interiors", "label": "Interiors & architects" }], "default": "brands" },
+        { "type": "image_picker", "id": "image", "label": "Logo", "info": "Leave empty to show the name in type." },
+        { "type": "text", "id": "asset", "label": "Bundled logo file", "info": "Theme asset used when no logo is picked, e.g. client-rockford.jpg" },
+        { "type": "color", "id": "bg", "label": "Logo card background", "info": "Match the logo's own background.", "default": "#FFFFFF" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Clients" }]
+}
+{% endschema %}

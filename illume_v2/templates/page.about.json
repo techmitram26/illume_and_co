@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
@@ -24,7 +33,8 @@
         "bullets": "",
         "button_label": "Explore Lighting",
         "button_link": "shopify://collections/all",
-        "button_whatsapp": false
+        "button_whatsapp": false,
+        "whatsapp_message": "Hello Illume & Co., I'd like to book a showroom visit."
       }
     },
     "promise": {
@@ -46,16 +56,14 @@
     },
     "numbers": {
       "type": "stats",
-      "settings": {
-        "kicker": "The collection",
-        "heading": "",
-        "alt_bg": true
-      },
       "blocks": {
         "s1": {
           "type": "stat",
           "settings": {
             "source": "all_products",
+            "match": "",
+            "collection": "",
+            "number": "2",
             "suffix": "+",
             "label": "Designs"
           }
@@ -64,6 +72,9 @@
           "type": "stat",
           "settings": {
             "source": "product_types",
+            "match": "",
+            "collection": "",
+            "number": "2",
             "suffix": "",
             "label": "Categories"
           }
@@ -72,10 +83,16 @@
       "block_order": [
         "s1",
         "s2"
-      ]
+      ],
+      "settings": {
+        "kicker": "The collection",
+        "heading": "",
+        "alt_bg": true
+      }
     },
     "content": {
       "type": "main-page",
+      "disabled": true,
       "settings": {}
     },
     "cta": {
@@ -88,6 +105,106 @@
         "button_label": "Contact us",
         "button_link": "shopify://pages/contact"
       }
+    },
+    "clients": {
+      "type": "clients",
+      "settings": {
+        "kicker": "Our clients",
+        "heading": "Trusted and loved by",
+        "brands_label": "Brands",
+        "interiors_label": "Interiors & architects",
+        "alt_bg": false
+      },
+      "blocks": {
+        "c1": {
+          "type": "client",
+          "settings": {
+            "name": "Mango Leaf Resort",
+            "group": "brands",
+            "asset": "client-mango-leaf.jpg",
+            "bg": "#FFFFFF"
+          }
+        },
+        "c2": {
+          "type": "client",
+          "settings": {
+            "name": "Rockford Resort",
+            "group": "brands",
+            "asset": "client-rockford.jpg",
+            "bg": "#323232"
+          }
+        },
+        "c3": {
+          "type": "client",
+          "settings": {
+            "name": "Shirke's Kitchen",
+            "group": "brands",
+            "asset": "client-shirkes.jpg",
+            "bg": "#2C2C26"
+          }
+        },
+        "c4": {
+          "type": "client",
+          "settings": {
+            "name": "Mafia Hotel",
+            "group": "brands",
+            "asset": "client-mafia.jpg",
+            "bg": "#111111"
+          }
+        },
+        "c5": {
+          "type": "client",
+          "settings": {
+            "name": "Sanskruti Constructions",
+            "group": "brands",
+            "asset": ""
+          }
+        },
+        "c6": {
+          "type": "client",
+          "settings": {
+            "name": "Hindustan Interiors",
+            "group": "interiors",
+            "asset": "client-hindustan-interior.jpg",
+            "bg": "#111901"
+          }
+        },
+        "c7": {
+          "type": "client",
+          "settings": {
+            "name": "SV Creation",
+            "group": "interiors",
+            "asset": ""
+          }
+        },
+        "c8": {
+          "type": "client",
+          "settings": {
+            "name": "Good Luck Infrastructures",
+            "group": "interiors",
+            "asset": ""
+          }
+        },
+        "c9": {
+          "type": "client",
+          "settings": {
+            "name": "Ketan Associates",
+            "group": "interiors",
+            "asset": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9"
+      ]
     }
   },
   "order": [
@@ -95,6 +212,7 @@
     "story",
     "promise",
     "numbers",
+    "clients",
     "content",
     "cta"
   ]
