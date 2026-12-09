@@ -248,16 +248,182 @@
         "c8",
         "c9"
       ]
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "speed": 40
+      },
+      "blocks": {
+        "word_1": {
+          "type": "text",
+          "settings": {
+            "text": "Chandeliers"
+          }
+        },
+        "word_2": {
+          "type": "text",
+          "settings": {
+            "text": "Pendants",
+            "outline": true
+          }
+        },
+        "word_3": {
+          "type": "text",
+          "settings": {
+            "text": "Wall lights"
+          }
+        },
+        "word_4": {
+          "type": "text",
+          "settings": {
+            "text": "Fandeliers",
+            "outline": true
+          }
+        },
+        "word_5": {
+          "type": "text",
+          "settings": {
+            "text": "Ceiling lights"
+          }
+        },
+        "word_6": {
+          "type": "text",
+          "settings": {
+            "text": "Table lamps",
+            "outline": true
+          }
+        }
+      },
+      "block_order": [
+        "word_1",
+        "word_2",
+        "word_3",
+        "word_4",
+        "word_5",
+        "word_6"
+      ]
+    },
+    "lumen": {
+      "type": "light-switch",
+      "settings": {
+        "text": "Many Illume fixtures switch between warm, neutral and cool white. Flip the switch and choose a mood to see how a room changes after dark."
+      }
+    },
+    "orbit": {
+      "type": "product-orbit",
+      "settings": {
+        "limit": 10
+      }
+    },
+    "rooms": {
+      "type": "rooms-scroll",
+      "settings": {},
+      "blocks": {
+        "room_1": {
+          "type": "room",
+          "settings": {
+            "title": "Living room",
+            "tag": "Living Room"
+          }
+        },
+        "room_2": {
+          "type": "room",
+          "settings": {
+            "title": "Dining room",
+            "tag": "Dining Room"
+          }
+        },
+        "room_3": {
+          "type": "room",
+          "settings": {
+            "title": "Bedroom",
+            "tag": "Bedroom"
+          }
+        },
+        "room_4": {
+          "type": "room",
+          "settings": {
+            "title": "Staircase & foyer",
+            "tag": "Staircase & Foyer"
+          }
+        },
+        "room_5": {
+          "type": "room",
+          "settings": {
+            "title": "Kitchen island",
+            "tag": "Kitchen Island"
+          }
+        }
+      },
+      "block_order": [
+        "room_1",
+        "room_2",
+        "room_3",
+        "room_4",
+        "room_5"
+      ]
+    },
+    "stats": {
+      "type": "stats",
+      "settings": {},
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "source": "all_products",
+            "label": "Designs in the collection"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "source": "tag",
+            "match": "3-in-1 CCT",
+            "label": "Fixtures with 3-in-1 colour temperature"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "source": "product_types",
+            "label": "Categories, from chandeliers to fandeliers"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
+    },
+    "showroom": {
+      "type": "image-with-text",
+      "settings": {
+        "fallback_image": "illume-room-foyer.jpg",
+        "kicker": "The Pune showroom",
+        "heading": "See it in person",
+        "text": "<p>Visit our Budhwar Peth showroom to see the collection up close.</p>",
+        "bullets": "",
+        "button_label": "Book a visit on WhatsApp",
+        "button_whatsapp": true
+      }
     }
   },
   "order": [
     "hero",
+    "marquee",
     "intro",
     "categories",
     "featured",
+    "lumen",
+    "orbit",
+    "rooms",
+    "stats",
     "architects",
     "clients",
     "story",
+    "showroom",
     "enquire"
   ]
 }

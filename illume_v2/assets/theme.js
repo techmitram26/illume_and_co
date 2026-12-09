@@ -119,6 +119,7 @@
       const menuOpen = document.body.classList.contains('is-locked');
       if (!menuOpen) h.classList.toggle('is-hidden', y > 400 && y > lastY + 2);
       if (y < lastY - 2) h.classList.remove('is-hidden');
+      document.documentElement.classList.toggle('header-hidden', h.classList.contains('is-hidden'));
       lastY = y;
     };
     addEventListener('scroll', onScroll, { passive: true });
