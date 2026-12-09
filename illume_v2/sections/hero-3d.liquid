@@ -64,9 +64,9 @@
   <div class="hero__foot">
     <div class="container">
       <ul class="hero__usps">
-        {%- if s.usp_1 != blank -%}<li>{% render 'icon', name: 'shield' %}{{ s.usp_1 }}</li>{%- endif -%}
+        {%- if s.usp_1 != blank -%}<li>{% render 'icon', name: 'spark' %}{{ s.usp_1 }}</li>{%- endif -%}
         {%- if s.usp_2 != blank -%}<li>{% render 'icon', name: 'bulb' %}{{ s.usp_2 }}</li>{%- endif -%}
-        {%- if s.usp_3 != blank -%}<li>{% render 'icon', name: 'truck' %}{{ s.usp_3 }}</li>{%- endif -%}
+        {%- if s.usp_3 != blank -%}<li>{% render 'icon', name: 'pin' %}{{ s.usp_3 }}</li>{%- endif -%}
       </ul>
       <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
     </div>
@@ -95,9 +95,9 @@
     { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Explore the edit" },
     { "type": "url", "id": "badge_link", "label": "Badge link" },
     { "type": "header", "content": "Highlights" },
-    { "type": "text", "id": "usp_1", "label": "Highlight 1", "info": "Only add confirmed claims." },
-    { "type": "text", "id": "usp_2", "label": "Highlight 2" },
-    { "type": "text", "id": "usp_3", "label": "Highlight 3" }
+    { "type": "text", "id": "usp_1", "label": "Highlight 1", "default": "Curated from selected brands", "info": "Only add confirmed claims." },
+    { "type": "text", "id": "usp_2", "label": "Highlight 2", "default": "3-in-1 colour temperature options" },
+    { "type": "text", "id": "usp_3", "label": "Highlight 3", "default": "Showroom in Budhwar Peth, Pune" }
   ],
   "presets": [{ "name": "Hero · 3D floating" }]
 }

@@ -15,7 +15,10 @@
         "button_1_label": "Explore Lighting",
         "button_1_link": "shopify://collections/all",
         "button_2_label": "Enquire for a Project",
-        "button_2_link": "shopify://pages/architects-designers"
+        "button_2_link": "shopify://pages/architects-designers",
+        "usp_1": "Curated from selected brands",
+        "usp_2": "3-in-1 colour temperature options",
+        "usp_3": "Showroom in Budhwar Peth, Pune"
       }
     },
     "intro": {
