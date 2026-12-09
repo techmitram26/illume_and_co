@@ -1,0 +1,190 @@
+{%- comment -%}
+  Cinematic hero slideshow carried over from the original Ambika Lights theme.
+  Each slide: background image + optional featured product (shown in the floating badge).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="cine" data-cine data-interval="{{ s.interval | times: 1000 }}" aria-roledescription="carousel">
+  <div class="cine__track">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign prod = block.settings.product
+        assign title = block.settings.title | default: prod.title
+        assign code = block.settings.sku | default: prod.selected_or_first_available_variant.sku
+        assign price = ''
+        if prod != blank and prod.price > 0
+          assign price = prod.price | money
+        endif
+        assign thumb = ''
+        if prod.featured_image != blank
+          assign thumb = prod.featured_image | image_url: width: 160
+        endif
+      -%}
+      <div class="cine__slide{% if forloop.first %} is-active{% endif %}" id="Slide-{{ block.id }}"
+        data-title="{{ title | escape }}" data-code="{{ code | escape }}" data-price="{{ price | escape }}" data-url="{{ prod.url }}" data-img="{{ thumb }}"
+        {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {%- assign load = 'lazy' -%}{%- if forloop.first -%}{%- assign load = 'eager' -%}{%- endif -%}
+          {{ block.settings.image | image_url: width: 2400 | image_tag: class: 'cine__img', widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: load, alt: block.settings.image.alt | default: title }}
+        {%- elsif prod.featured_image != blank -%}
+          {{ prod.featured_image | image_url: width: 2400 | image_tag: class: 'cine__img', widths: '800, 1200, 1600, 2400', sizes: '100vw', alt: title }}
+        {%- else -%}
+          <img class="cine__img" src="{{ 'Il_CH_001_03_Wide_Use_Case.jpg' | asset_url }}" alt="{{ title | default: shop.name | escape }}" width="1200" height="1200">
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="cine__overlay"></div>
+  <div class="cine__glow"></div>
+
+  <div class="container cine__inner">
+    <div class="cine__content">
+      {%- if s.eyebrow != blank -%}
+        <p class="cine__eyebrow"><span></span>{{ s.eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="cine__title">{{ s.title }}{% if s.title_em != blank %} <em>{{ s.title_em }}</em>{% endif %}</h1>
+      {%- if s.subtitle != blank -%}<p class="cine__sub">{{ s.subtitle }}</p>{%- endif -%}
+      <div class="cine__buttons">
+        {%- if s.button_1_label != blank -%}
+          <a href="{{ s.button_1_link | default: routes.all_products_collection_url }}" class="btn btn--light"><span>{{ s.button_1_label }}</span>{% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        {%- if s.button_2_label != blank -%}
+          <a href="{{ s.button_2_link | default: '/pages/contact' }}" class="btn cine__btn-ghost"><span>{{ s.button_2_label }}</span></a>
+        {%- endif -%}
+      </div>
+      {%- if s.metric_1_value != blank or s.metric_2_value != blank or s.metric_3_value != blank -%}
+        <ul class="cine__metrics">
+          {%- for i in (1..3) -%}
+            {%- assign v = 'metric_' | append: i | append: '_value' -%}
+            {%- assign l = 'metric_' | append: i | append: '_label' -%}
+            {%- if s[v] != blank -%}<li><strong>{{ s[v] }}</strong><span>{{ s[l] }}</span></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- assign first = section.blocks.first -%}
+  {%- if s.show_badge and first.settings.product != blank -%}
+    <a href="{{ first.settings.product.url }}" class="cine__badge" data-cine-badge>
+      <img src="{{ first.settings.product.featured_image | image_url: width: 160 }}" alt="" width="64" height="64" data-cine-badge-img>
+      <span class="cine__badge-info">
+        <small data-cine-badge-code>{{ first.settings.sku | default: first.settings.product.selected_or_first_available_variant.sku }}</small>
+        <strong data-cine-badge-title>{{ first.settings.title | default: first.settings.product.title }}</strong>
+        <em data-cine-badge-price>{% if first.settings.product.price > 0 %}{{ first.settings.product.price | money }}{% endif %}</em>
+      </span>
+    </a>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="cine__dots" role="tablist">
+      {%- for block in section.blocks -%}
+        <button type="button" class="cine__dot{% if forloop.first %} is-active{% endif %}" data-cine-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{%- if s.strip_1_title != blank or s.strip_2_title != blank or s.strip_3_title != blank or s.strip_4_title != blank -%}
+  <div class="cine-strip">
+    <div class="container cine-strip__grid">
+      {%- assign icons = 'spark,bulb,user,pin' | split: ',' -%}
+      {%- for i in (1..4) -%}
+        {%- assign t = 'strip_' | append: i | append: '_title' -%}
+        {%- assign d = 'strip_' | append: i | append: '_text' -%}
+        {%- if s[t] != blank -%}
+          <div class="cine-strip__item">
+            <span class="cine-strip__icon">{% render 'icon', name: icons[forloop.index0] %}</span>
+            <span><strong>{{ s[t] }}</strong>{% if s[d] != blank %}<small>{{ s[d] }}</small>{% endif %}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    while (root && !root.matches('[data-cine]')) root = root.previousElementSibling;
+    if (!root) return;
+    var slides = root.querySelectorAll('.cine__slide');
+    var dots = root.querySelectorAll('[data-cine-dot]');
+    var badge = root.querySelector('[data-cine-badge]');
+    var ms = parseInt(root.dataset.interval, 10) || 5500;
+    var cur = 0, timer;
+    function go(i) {
+      if (!slides.length) return;
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (el, n) { el.classList.toggle('is-active', n === cur); });
+      dots.forEach(function (el, n) { el.classList.toggle('is-active', n === cur); });
+      var a = slides[cur].dataset;
+      if (badge) {
+        badge.hidden = !a.url;
+        if (a.url) {
+          badge.href = a.url;
+          badge.querySelector('[data-cine-badge-img]').src = a.img;
+          badge.querySelector('[data-cine-badge-code]').textContent = a.code;
+          badge.querySelector('[data-cine-badge-title]').textContent = a.title;
+          badge.querySelector('[data-cine-badge-price]').textContent = a.price;
+        }
+      }
+    }
+    function start() { clearInterval(timer); if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { go(cur + 1); }, ms); }
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.cineDot); start(); }); });
+    document.addEventListener('shopify:block:select', function (e) {
+      var el = root.querySelector('#Slide-' + e.detail.blockId);
+      if (el) { go(Array.prototype.indexOf.call(slides, el)); clearInterval(timer); }
+    });
+    start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Hero slideshow",
+  "tag": "div",
+  "class": "section-hero-slideshow",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Art of Illumination • 2026 Collection" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Light Up Your World With" },
+    { "type": "text", "id": "title_em", "label": "Heading (italic gold part)", "default": "Timeless Elegance" },
+    { "type": "textarea", "id": "subtitle", "label": "Text", "default": "Curated chandeliers, architectural lighting and statement pieces for homes, villas and commercial spaces." },
+    { "type": "text", "id": "button_1_label", "label": "Button 1 label", "default": "Explore Lighting" },
+    { "type": "url", "id": "button_1_link", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "Visit Pune Showroom" },
+    { "type": "url", "id": "button_2_link", "label": "Button 2 link" },
+    { "type": "range", "id": "interval", "label": "Seconds per slide", "min": 3, "max": 12, "step": 1, "default": 6 },
+    { "type": "checkbox", "id": "show_badge", "label": "Show featured product card", "default": true },
+    { "type": "header", "content": "Figures under buttons", "info": "Only add confirmed claims." },
+    { "type": "text", "id": "metric_1_value", "label": "Figure 1", "default": "Curated" },
+    { "type": "text", "id": "metric_1_label", "label": "Label 1", "default": "Selected brands" },
+    { "type": "text", "id": "metric_2_value", "label": "Figure 2", "default": "3-in-1" },
+    { "type": "text", "id": "metric_2_label", "label": "Label 2", "default": "Colour temperatures" },
+    { "type": "text", "id": "metric_3_value", "label": "Figure 3", "default": "Pune" },
+    { "type": "text", "id": "metric_3_label", "label": "Label 3", "default": "Budhwar Peth showroom" },
+    { "type": "header", "content": "Strip under hero", "info": "Only add confirmed claims." },
+    { "type": "text", "id": "strip_1_title", "label": "Item 1 title", "default": "Curated Collections" },
+    { "type": "text", "id": "strip_1_text", "label": "Item 1 text", "default": "Crystal, brass & glass lighting" },
+    { "type": "text", "id": "strip_2_title", "label": "Item 2 title", "default": "3-in-1 CCT Illumination" },
+    { "type": "text", "id": "strip_2_text", "label": "Item 2 text", "default": "Warm, neutral & cool white" },
+    { "type": "text", "id": "strip_3_title", "label": "Item 3 title", "default": "Architects & Designers" },
+    { "type": "text", "id": "strip_3_text", "label": "Item 3 text", "default": "Project enquiries welcome" },
+    { "type": "text", "id": "strip_4_title", "label": "Item 4 title", "default": "Pune Flagship Showroom" },
+    { "type": "text", "id": "strip_4_text", "label": "Item 4 text", "default": "354, Budhwar Peth" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image", "info": "Landscape, 2400 × 1350 px or larger." },
+        { "type": "product", "id": "product", "label": "Featured product" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "text", "id": "sku", "label": "Product code override" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero slideshow", "blocks": [{ "type": "slide" }, { "type": "slide" }, { "type": "slide" }] }]
+}
+{% endschema %}

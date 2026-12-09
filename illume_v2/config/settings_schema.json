@@ -20,13 +20,13 @@
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "color_bg", "label": "Background (ivory)", "default": "#F4EFE7" },
-      { "type": "color", "id": "color_bg_alt", "label": "Alternate background (sand)", "default": "#EAE2D5" },
-      { "type": "color", "id": "color_ink", "label": "Text (espresso)", "default": "#1E1A16" },
-      { "type": "color", "id": "color_muted", "label": "Muted text (taupe)", "default": "#7D7366" },
-      { "type": "color", "id": "color_accent", "label": "Accent (muted gold)", "default": "#B69A70" },
-      { "type": "color", "id": "color_accent_light", "label": "Accent highlight (champagne)", "default": "#E3CFA8" },
-      { "type": "color", "id": "color_dark", "label": "Dark sections (charcoal)", "default": "#14110E" }
+      { "type": "color", "id": "color_bg", "label": "Background (light cream)", "default": "#F4EEE4" },
+      { "type": "color", "id": "color_bg_alt", "label": "Alternate background (Cream)", "default": "#E9DDC9" },
+      { "type": "color", "id": "color_ink", "label": "Text (Deep Brown)", "default": "#46372F" },
+      { "type": "color", "id": "color_muted", "label": "Muted text (Muted Bronze)", "default": "#88715C" },
+      { "type": "color", "id": "color_accent", "label": "Accent (Champagne Bronze)", "default": "#C5A77D" },
+      { "type": "color", "id": "color_accent_light", "label": "Accent highlight (light champagne)", "default": "#E3D1B0" },
+      { "type": "color", "id": "color_dark", "label": "Dark sections (deep brown, darker)", "default": "#2E241F" }
     ]
   },
   {

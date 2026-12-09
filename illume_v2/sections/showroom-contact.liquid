@@ -1,0 +1,145 @@
+{%- comment -%}
+  Showroom & contact block carried over from the original Ambika Lights "Showroom Booking" section.
+  Phone, WhatsApp, email and address come from Theme settings > Contact. All other text is editable.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign phone_digits = settings.store_phone | remove: ' ' | remove: '-'
+  assign wa = settings.store_whatsapp | remove: ' ' | remove: '+'
+  assign map_q = settings.store_address | newline_to_br | strip_html | url_encode
+  assign map_url = 'https://maps.google.com/?q=' | append: map_q
+  assign wa_text = s.whatsapp_message | url_encode
+-%}
+
+<section class="showroom-contact section section--alt" id="showroom">
+  <div class="container">
+    <div class="showroom-contact__head" data-reveal>
+      {%- if s.kicker != blank -%}<p class="eyebrow">{{ s.kicker }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="lead muted showroom-contact__lead">{{ s.text }}</div>{%- endif -%}
+    </div>
+
+    <div class="showroom-contact__grid">
+      <div class="showroom-contact__visual" data-reveal>
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(max-width: 989px) 100vw, 50vw', alt: s.card_heading }}
+        {%- else -%}
+          <img src="{{ 'Il_CH_001_03_Wide_Use_Case.jpg' | asset_url }}" alt="{{ s.card_heading | escape }}" loading="lazy" width="1200" height="1200">
+        {%- endif -%}
+        <div class="showroom-contact__pills">
+          {%- if s.status_pill != blank -%}<span class="showroom-contact__pill showroom-contact__pill--status"><i></i>{{ s.status_pill }}</span>{%- endif -%}
+          {%- if s.tag_pill != blank -%}<span class="showroom-contact__pill">{{ s.tag_pill }}</span>{%- endif -%}
+        </div>
+        <div class="showroom-contact__story">
+          {%- if s.card_kicker != blank -%}<p class="showroom-contact__story-kicker">{{ s.card_kicker }}</p>{%- endif -%}
+          {%- if s.card_heading != blank -%}<h3>{{ s.card_heading }}</h3>{%- endif -%}
+          {%- if s.card_text != blank -%}<p>{{ s.card_text }}</p>{%- endif -%}
+          {%- assign chips = s.card_chips | newline_to_br | split: '<br />' -%}
+          {%- if s.card_chips != blank -%}
+            <ul class="showroom-contact__chips">
+              {%- for c in chips -%}{%- assign c = c | strip -%}{%- if c != blank -%}<li>✦ {{ c }}</li>{%- endif -%}{%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="showroom-contact__cards">
+        {%- if settings.store_address != blank -%}
+          <div class="showroom-contact__card" data-reveal>
+            <span class="showroom-contact__icon">{% render 'icon', name: 'pin' %}</span>
+            <div>
+              <div class="showroom-contact__card-top">
+                <h4>Showroom Location</h4>
+                <a href="{{ map_url }}" target="_blank" rel="noopener">View on map &rarr;</a>
+              </div>
+              <p>{{ settings.store_address | newline_to_br }}</p>
+              {%- if s.location_note != blank -%}<span class="showroom-contact__note">{{ s.location_note }}</span>{%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if s.hours_1 != blank or s.hours_2 != blank -%}
+          <div class="showroom-contact__card" data-reveal>
+            <span class="showroom-contact__icon">{% render 'icon', name: 'clock' %}</span>
+            <div>
+              <div class="showroom-contact__card-top">
+                <h4>Showroom Hours</h4>
+                {%- if s.hours_badge != blank -%}<span class="showroom-contact__badge">{{ s.hours_badge }}</span>{%- endif -%}
+              </div>
+              <dl class="showroom-contact__hours">
+                {%- for i in (1..2) -%}
+                  {%- assign line = 'hours_' | append: i -%}
+                  {%- assign parts = s[line] | split: '|' -%}
+                  {%- if s[line] != blank -%}<div><dt>{{ parts[0] | strip }}</dt><dd>{{ parts[1] | strip }}</dd></div>{%- endif -%}
+                {%- endfor -%}
+              </dl>
+              {%- if s.hours_note != blank -%}<span class="showroom-contact__note">{{ s.hours_note }}</span>{%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="showroom-contact__card" data-reveal>
+          <span class="showroom-contact__icon">{% render 'icon', name: 'phone' %}</span>
+          <div>
+            <div class="showroom-contact__card-top">
+              <h4>{{ s.contact_heading }}</h4>
+              {%- if s.contact_badge != blank -%}<span class="showroom-contact__badge showroom-contact__badge--accent">{{ s.contact_badge }}</span>{%- endif -%}
+            </div>
+            {%- if s.contact_text != blank -%}<p>{{ s.contact_text }}</p>{%- endif -%}
+            <div class="showroom-contact__links">
+              {%- if settings.store_phone != blank -%}<a href="tel:{{ phone_digits }}"><strong>{{ settings.store_phone }}</strong></a>{%- endif -%}
+              {%- if s.phone_2 != blank -%}<a href="tel:{{ s.phone_2 | remove: ' ' | remove: '-' }}"><strong>{{ s.phone_2 }}</strong></a>{%- endif -%}
+              {%- if settings.store_email != blank -%}<a href="mailto:{{ settings.store_email }}">{{ settings.store_email }}</a>{%- endif -%}
+            </div>
+          </div>
+        </div>
+
+        <div class="showroom-contact__actions" data-reveal>
+          {%- if wa != blank -%}
+            <a href="https://wa.me/{{ wa }}?text={{ wa_text }}" target="_blank" rel="noopener" class="btn btn--primary" data-track="showroom_whatsapp"><span>{{ s.whatsapp_label }}</span>{% render 'icon', name: 'arrow' %}</a>
+          {%- endif -%}
+          {%- if settings.store_address != blank -%}
+            <a href="{{ map_url }}" target="_blank" rel="noopener" class="btn btn--outline">{% render 'icon', name: 'pin' %}<span>{{ s.directions_label }}</span></a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Showroom & contact",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Tactile Experience" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Visit Our Pune Flagship Showroom" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Lighting is best experienced in person. Walk through our curated gallery of fully illuminated chandeliers, crystal fixtures, and architectural lighting systems.</p>" },
+    { "type": "header", "content": "Photo card" },
+    { "type": "image_picker", "id": "image", "label": "Showroom photo", "info": "Landscape photo of the showroom works best." },
+    { "type": "text", "id": "status_pill", "label": "Status pill", "default": "Open 7 days • 10:30 AM – 8:30 PM" },
+    { "type": "text", "id": "tag_pill", "label": "Tag pill", "default": "Pune Flagship" },
+    { "type": "text", "id": "card_kicker", "label": "Card kicker", "default": "Sensory Lighting Studio" },
+    { "type": "text", "id": "card_heading", "label": "Card heading", "default": "Experience Light at True Human Scale" },
+    { "type": "textarea", "id": "card_text", "label": "Card text", "default": "Inspect crystal clarity, feel genuine brushed brass finishes, and compare warm, neutral and cool light in person." },
+    { "type": "textarea", "id": "card_chips", "label": "Card highlights (one per line)", "default": "Live Illuminated Displays\nArchitect BoQ Lounge" },
+    { "type": "header", "content": "Location" },
+    { "type": "text", "id": "location_note", "label": "Location note", "default": "Heart of Pune Heritage District" },
+    { "type": "header", "content": "Hours" },
+    { "type": "text", "id": "hours_1", "label": "Hours line 1 (Day | Time)", "default": "Monday – Saturday | 10:30 AM – 8:30 PM" },
+    { "type": "text", "id": "hours_2", "label": "Hours line 2 (Day | Time)", "default": "Sunday | 11:00 AM – 6:30 PM" },
+    { "type": "text", "id": "hours_badge", "label": "Hours badge", "default": "Open 7 Days" },
+    { "type": "text", "id": "hours_note", "label": "Hours note", "default": "Walk-ins welcome" },
+    { "type": "header", "content": "Direct contact", "info": "Main phone, WhatsApp, email and address are set in Theme settings > Contact." },
+    { "type": "text", "id": "contact_heading", "label": "Heading", "default": "Direct Concierge & Inquiries" },
+    { "type": "text", "id": "contact_badge", "label": "Badge" },
+    { "type": "textarea", "id": "contact_text", "label": "Text", "default": "Speak directly with our lighting consultants for BoQ estimates, villa lighting layouts and project inquiries." },
+    { "type": "text", "id": "phone_2", "label": "Second phone", "default": "+91 90824 88085" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button", "default": "Book Private Consultation" },
+    { "type": "textarea", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hello Illume & Co, I would like to schedule a private lighting consultation at your Pune showroom." },
+    { "type": "text", "id": "directions_label", "label": "Directions button", "default": "Get Directions on Maps" }
+  ],
+  "presets": [{ "name": "Showroom & contact" }]
+}
+{% endschema %}

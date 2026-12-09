@@ -37,10 +37,15 @@
       "type": "main-page",
       "disabled": true,
       "settings": {}
+    },
+    "showroom": {
+      "type": "showroom-contact",
+      "settings": {}
     }
   },
   "order": [
     "intro",
+    "showroom",
     "form",
     "main"
   ]

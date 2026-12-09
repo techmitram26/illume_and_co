@@ -10,15 +10,40 @@
 {
   "sections": {
     "hero": {
-      "type": "hero-3d",
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Il_FF_009_01.png",
+            "product": "feather-cascade-fandelier-il_ff_009"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Il_WL_053_01.png",
+            "product": "faceted-disc-wall-light-il_wl_053"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Il_CH_044_01.png",
+            "product": "white-multi-ring-chandelier-il_ch_044"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
       "settings": {
         "button_1_label": "Explore Lighting",
         "button_1_link": "shopify://collections/all",
-        "button_2_label": "Enquire for a Project",
-        "button_2_link": "shopify://pages/architects-designers",
-        "usp_1": "Curated from selected brands",
-        "usp_2": "3-in-1 colour temperature options",
-        "usp_3": "Showroom in Budhwar Peth, Pune"
+        "button_2_label": "Visit Pune Showroom",
+        "button_2_link": "shopify://pages/contact"
       }
     },
     "intro": {
@@ -38,7 +63,8 @@
         "kicker": "Explore lighting",
         "heading": "Six ways to light a space",
         "link_label": "View all lighting",
-        "alt_bg": true
+        "alt_bg": true,
+        "compact": true
       },
       "blocks": {
         "tile_1": {
