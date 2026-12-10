@@ -1,0 +1,7 @@
+{%- comment -%} Builds a collection URL filtered by up to three tag handles (a, b, c), skipping blanks. {%- endcomment -%}
+{%- assign parts = '' -%}
+{%- for h in (1..3) -%}
+  {%- if h == 1 -%}{%- assign v = a -%}{%- elsif h == 2 -%}{%- assign v = b -%}{%- else -%}{%- assign v = c -%}{%- endif -%}
+  {%- if v != blank -%}{%- if parts != '' -%}{%- assign parts = parts | append: '+' -%}{%- endif -%}{%- assign parts = parts | append: v -%}{%- endif -%}
+{%- endfor -%}
+{{- url -}}{%- if parts != '' -%}/{{ parts }}{%- endif -%}

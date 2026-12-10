@@ -38,43 +38,42 @@
 
     {%- if section.settings.show_quick_filters -%}
       {%- liquid
-        assign cur_room = ''
         assign room_list = section.settings.rooms | split: ','
+        assign mat_list = section.settings.materials | split: ','
+        assign fin_list = section.settings.finishes | split: ','
+        assign cur_room = ''
+        assign cur_mat = ''
+        assign cur_fin = ''
         for t in current_tags
           for r in room_list
-            if t == r
+            assign rr = r | strip
+            if t == rr
               assign cur_room = t
             endif
           endfor
-        endfor
-        assign mat_list = section.settings.materials | split: ','
-        assign cur_mat = ''
-        for t in current_tags
           for m in mat_list
             assign m_tag = 'Material: ' | append: m | strip
             if t == m_tag
               assign cur_mat = t
             endif
           endfor
+          for f in fin_list
+            assign f_tag = 'Finish: ' | append: f | strip
+            if t == f_tag
+              assign cur_fin = t
+            endif
+          endfor
+        endfor
+        assign is_room_page = false
+        for r in room_list
+          assign rh = r | strip | handle
+          if collection.handle contains rh
+            assign is_room_page = true
+          endif
         endfor
         assign room_h = cur_room | handle
         assign mat_h = cur_mat | handle
-        assign base = collection.url
-        if room_h != '' and mat_h != ''
-          assign base = collection.url | append: '/' | append: room_h | append: '+' | append: mat_h
-        elsif room_h != ''
-          assign base = collection.url | append: '/' | append: room_h
-        elsif mat_h != ''
-          assign base = collection.url | append: '/' | append: mat_h
-        endif
-        assign room_base = collection.url
-        if mat_h != ''
-          assign room_base = collection.url | append: '/' | append: mat_h
-        endif
-        assign mat_base = collection.url
-        if room_h != ''
-          assign mat_base = collection.url | append: '/' | append: room_h
-        endif
+        assign fin_h = cur_fin | handle
         assign pmin = nil
         assign pmax = nil
         for f in collection.filters
@@ -96,22 +95,23 @@
         endif
         assign budgets = section.settings.budgets | newline_to_br | split: '<br />'
       -%}
+      {%- capture base -%}{% render 'tag-url', url: collection.url, a: room_h, b: mat_h, c: fin_h %}{%- endcapture -%}
       <div class="quick-filters">
+        {%- unless is_room_page -%}
         <div class="quick-filters__row">
           <span class="quick-filters__label">Room</span>
           <div class="quick-filters__chips">
-            <a href="{{ room_base }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_room == '' %} is-active{% endif %}">All rooms</a>
+            <a href="{% render 'tag-url', url: collection.url, a: '', b: mat_h, c: fin_h %}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_room == '' %} is-active{% endif %}">All rooms</a>
             {%- for r in room_list -%}
               {%- assign r = r | strip -%}
               {%- if collection.all_tags contains r or current_tags contains r -%}
                 {%- assign r_handle = r | handle -%}
-                {%- assign r_url = collection.url | append: '/' | append: r_handle -%}
-                {%- if mat_h != '' -%}{%- assign r_url = r_url | append: '+' | append: mat_h -%}{%- endif -%}
-                <a href="{{ r_url }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_room == r %} is-active{% endif %}">{{ r }}</a>
+                <a href="{% render 'tag-url', url: collection.url, a: r_handle, b: mat_h, c: fin_h %}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_room == r %} is-active{% endif %}">{{ r }}</a>
               {%- endif -%}
             {%- endfor -%}
           </div>
         </div>
+        {%- endunless -%}
         <div class="quick-filters__row">
           <span class="quick-filters__label">Budget</span>
           <div class="quick-filters__chips">
@@ -132,18 +132,33 @@
         </div>
         {%- assign has_mat = false -%}
         {%- for m in mat_list -%}{%- assign m_tag = 'Material: ' | append: m | strip -%}{%- if collection.all_tags contains m_tag -%}{%- assign has_mat = true -%}{%- endif -%}{%- endfor -%}
-        {%- if has_mat -%}
+        {%- if has_mat or cur_mat != '' -%}
         <div class="quick-filters__row">
           <span class="quick-filters__label">Material</span>
           <div class="quick-filters__chips">
-            <a href="{{ mat_base }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_mat == '' %} is-active{% endif %}">All materials</a>
+            <a href="{% render 'tag-url', url: collection.url, a: room_h, b: '', c: fin_h %}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_mat == '' %} is-active{% endif %}">All materials</a>
             {%- for m in mat_list -%}
-              {%- assign m = m | strip -%}
-              {%- assign m_tag = 'Material: ' | append: m -%}
+              {%- assign m_tag = 'Material: ' | append: m | strip -%}
               {%- if collection.handle == 'all' or collection.all_tags contains m_tag or current_tags contains m_tag -%}
                 {%- assign m_handle = m_tag | handle -%}
-                {%- if room_h != '' -%}{%- assign m_url = collection.url | append: '/' | append: room_h | append: '+' | append: m_handle -%}{%- else -%}{%- assign m_url = collection.url | append: '/' | append: m_handle -%}{%- endif -%}
-                <a href="{{ m_url }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_mat == m_tag %} is-active{% endif %}">{{ m }}</a>
+                <a href="{% render 'tag-url', url: collection.url, a: room_h, b: m_handle, c: fin_h %}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_mat == m_tag %} is-active{% endif %}">{{ m | strip }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- endif -%}
+        {%- assign has_fin = false -%}
+        {%- for f in fin_list -%}{%- assign f_tag = 'Finish: ' | append: f | strip -%}{%- if collection.all_tags contains f_tag -%}{%- assign has_fin = true -%}{%- endif -%}{%- endfor -%}
+        {%- if has_fin or cur_fin != '' -%}
+        <div class="quick-filters__row">
+          <span class="quick-filters__label">Finish</span>
+          <div class="quick-filters__chips">
+            <a href="{% render 'tag-url', url: collection.url, a: room_h, b: mat_h, c: '' %}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_fin == '' %} is-active{% endif %}">All finishes</a>
+            {%- for f in fin_list -%}
+              {%- assign f_tag = 'Finish: ' | append: f | strip -%}
+              {%- if collection.handle == 'all' or collection.all_tags contains f_tag or current_tags contains f_tag -%}
+                {%- assign f_handle = f_tag | handle -%}
+                <a href="{% render 'tag-url', url: collection.url, a: room_h, b: mat_h, c: f_handle %}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_fin == f_tag %} is-active{% endif %}">{{ f | strip }}</a>
               {%- endif -%}
             {%- endfor -%}
           </div>
@@ -249,6 +264,7 @@
     { "type": "checkbox", "id": "show_quick_filters", "label": "Show room and budget filter rows", "default": true },
     { "type": "text", "id": "rooms", "label": "Room tags (comma separated)", "default": "Living Room,Dining Room,Bedroom,Staircase & Foyer,Kitchen Island,Vanity & Bathroom" },
     { "type": "text", "id": "materials", "label": "Materials (comma separated)", "info": "Matches product tags like Material: Glass", "default": "Crystal,Glass,Metal,Acrylic,Fabric,Wood & natural fibre,Marble" },
+    { "type": "text", "id": "finishes", "label": "Finishes (comma separated)", "info": "Matches product tags like Finish: French Gold", "default": "French Gold,Gold,Antique Gold,Rose Gold,Black & Gold,Black,White,Wood & natural,Smoke & amber glass" },
     { "type": "textarea", "id": "budgets", "label": "Budget ranges", "info": "One per line: Label|min|max in rupees. Leave max empty for no upper limit.", "default": "Under ₹3,000|0|3000\n₹3,000 – 10,000|3000|10000\n₹10,000 – 25,000|10000|25000\n₹25,000+|25000|" },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
     { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },

@@ -1227,3 +1227,7 @@ body { font-size: 16px; }
   .quick-filters__chips { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--gutter, 20px)); padding-bottom: 4px; scrollbar-width: none; }
   .quick-filters__chips::-webkit-scrollbar { display: none; }
 }
+/* Drop-down panels keep dark text even when the header is white over the hero */
+.header .mega { color: var(--ink); }
+.header .mega a, .header .mega .mega__heading { color: var(--ink); }
+.header .mega a:hover { color: var(--accent, #C5A77D); }
