@@ -14,7 +14,8 @@
     </button>
 
     <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
-      {% render 'wordmark' %}
+      <span class="header__logo-dark">{% render 'wordmark' %}</span>
+      {%- if is_transparent -%}<span class="header__logo-light">{% render 'wordmark', variant: 'light' %}</span>{%- endif -%}
     </a>
 
     <nav class="header__nav" aria-label="Primary">

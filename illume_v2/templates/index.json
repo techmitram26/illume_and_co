@@ -521,7 +521,7 @@
           "patterned-shade-table-lamp-il_tl_004",
           "staggered-woven-pendant-trio-il_pl_021"
         ],
-        "limit": 12,
+        "limit": 10,
         "autoplay": true,
         "button_label": "Shop all lighting",
         "button_link": "shopify://collections/all"

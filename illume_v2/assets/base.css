@@ -1204,3 +1204,12 @@ body { font-size: 16px; }
 .orbit__stage { height: clamp(380px, 31vw, 450px); }
 .orbit__controls { margin-top: 28px; }
 @media (max-width: 749px) { .orbit__ring { top: 33%; } .orbit__stage { height: 350px; } }
+@media (min-width: 750px) { .orbit .section-head { margin-bottom: 28px; } }
+
+/* ---- Brand logo: espresso on light, champagne over hero ---- */
+.header__logo { position: relative; }
+.header__logo-dark, .header__logo-light { display: inline-flex; transition: opacity .4s; }
+.header__logo-light { position: absolute; inset: 0; align-items: center; opacity: 0; pointer-events: none; }
+.template-index .header--transparent:not(.is-scrolled) .header__logo-dark { opacity: 0; }
+.template-index .header--transparent:not(.is-scrolled) .header__logo-light { opacity: 1; }
+.header__logo .logo-img--svg { height: auto; max-height: 56px; }

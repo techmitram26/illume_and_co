@@ -11,10 +11,10 @@
   {{ logo | image_url: width: 600 | image_tag: class: 'logo-img', alt: shop.name, widths: '200, 300, 400, 600', sizes: '260px', loading: 'eager' }}
 {%- else -%}
   {%- liquid
-    assign file = 'ILLUME-4_full-logo_antique-brass.svg'
+    assign file = 'illume-logo-espresso.svg'
     if variant == 'light'
-      assign file = 'ILLUME-4_full-logo_metallic-gold.svg'
+      assign file = 'illume-logo-champagne.svg'
     endif
   -%}
-  <img src="{{ file | asset_url }}" class="logo-img logo-img--svg" alt="{{ shop.name }}" width="775" height="152" loading="eager">
+  <img src="{{ file | asset_url }}" class="logo-img logo-img--svg" alt="{{ shop.name }}" width="1208" height="262" loading="eager">
 {%- endif -%}

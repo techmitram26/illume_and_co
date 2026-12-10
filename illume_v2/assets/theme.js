@@ -384,7 +384,7 @@
       const auto = root.dataset.autoplay !== 'false' && !reduced;
       const layout = () => {
         const w = items[0].offsetWidth || 260;
-        const r = Math.max(w * 1.6, (w / 2 + (innerWidth < 750 ? 14 : 22)) / Math.tan(Math.PI / n), innerWidth < 750 ? 0 : Math.min(innerWidth, 1600) * 0.42);
+        const r = Math.max(w * 1.6, (w / 2 + (innerWidth < 750 ? 14 : 22)) / Math.tan(Math.PI / n));
         items.forEach((it, i) => { it.style.setProperty('--a', i * step + 'deg'); it.style.setProperty('--r', r + 'px'); });
         stage.style.setProperty('--depth', r + 'px');
       };

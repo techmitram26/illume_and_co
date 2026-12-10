@@ -29,7 +29,7 @@
       {%- if items.size > 0 -%}
         {%- assign shown = items.size | at_most: limit -%}
         {%- assign rounds = 1 -%}
-        {%- if shown < 13 -%}{%- assign rounds = 2 -%}{%- endif -%}
+        {%- if section.settings.fill_ring and shown < 13 -%}{%- assign rounds = 2 -%}{%- endif -%}
         {%- for round in (1..rounds) -%}
         {%- for product in items limit: limit -%}
           {%- capture ti -%}{% render 'thumb-media', product: product %}{%- endcapture -%}
@@ -88,6 +88,7 @@
     { "type": "product_list", "id": "products", "label": "Products", "limit": 16, "info": "Hand-picked products, e.g. bestsellers. Used before the collection." },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Used when no products are picked. Defaults to all products." },
     { "type": "range", "id": "limit", "label": "Products", "min": 5, "max": 16, "step": 1, "default": 12 },
+    { "type": "checkbox", "id": "fill_ring", "label": "Fill full width (repeat products)", "default": false },
     { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate", "default": true },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "View the edit" },
     { "type": "url", "id": "button_link", "label": "Button link" }
