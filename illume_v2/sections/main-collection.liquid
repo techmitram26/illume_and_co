@@ -47,10 +47,33 @@
             endif
           endfor
         endfor
+        assign mat_list = section.settings.materials | split: ','
+        assign cur_mat = ''
+        for t in current_tags
+          for m in mat_list
+            assign m_tag = 'Material: ' | append: m | strip
+            if t == m_tag
+              assign cur_mat = t
+            endif
+          endfor
+        endfor
+        assign room_h = cur_room | handle
+        assign mat_h = cur_mat | handle
         assign base = collection.url
-        if cur_room != ''
-          assign cur_handle = cur_room | handle
-          assign base = collection.url | append: '/' | append: cur_handle
+        if room_h != '' and mat_h != ''
+          assign base = collection.url | append: '/' | append: room_h | append: '+' | append: mat_h
+        elsif room_h != ''
+          assign base = collection.url | append: '/' | append: room_h
+        elsif mat_h != ''
+          assign base = collection.url | append: '/' | append: mat_h
+        endif
+        assign room_base = collection.url
+        if mat_h != ''
+          assign room_base = collection.url | append: '/' | append: mat_h
+        endif
+        assign mat_base = collection.url
+        if room_h != ''
+          assign mat_base = collection.url | append: '/' | append: room_h
         endif
         assign pmin = nil
         assign pmax = nil
@@ -77,12 +100,13 @@
         <div class="quick-filters__row">
           <span class="quick-filters__label">Room</span>
           <div class="quick-filters__chips">
-            <a href="{{ collection.url }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_room == '' %} is-active{% endif %}">All rooms</a>
+            <a href="{{ room_base }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_room == '' %} is-active{% endif %}">All rooms</a>
             {%- for r in room_list -%}
               {%- assign r = r | strip -%}
               {%- if collection.all_tags contains r or current_tags contains r -%}
                 {%- assign r_handle = r | handle -%}
                 {%- assign r_url = collection.url | append: '/' | append: r_handle -%}
+                {%- if mat_h != '' -%}{%- assign r_url = r_url | append: '+' | append: mat_h -%}{%- endif -%}
                 <a href="{{ r_url }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_room == r %} is-active{% endif %}">{{ r }}</a>
               {%- endif -%}
             {%- endfor -%}
@@ -106,6 +130,25 @@
             {%- endfor -%}
           </div>
         </div>
+        {%- assign has_mat = false -%}
+        {%- for m in mat_list -%}{%- assign m_tag = 'Material: ' | append: m | strip -%}{%- if collection.all_tags contains m_tag -%}{%- assign has_mat = true -%}{%- endif -%}{%- endfor -%}
+        {%- if has_mat -%}
+        <div class="quick-filters__row">
+          <span class="quick-filters__label">Material</span>
+          <div class="quick-filters__chips">
+            <a href="{{ mat_base }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_mat == '' %} is-active{% endif %}">All materials</a>
+            {%- for m in mat_list -%}
+              {%- assign m = m | strip -%}
+              {%- assign m_tag = 'Material: ' | append: m -%}
+              {%- if collection.handle == 'all' or collection.all_tags contains m_tag or current_tags contains m_tag -%}
+                {%- assign m_handle = m_tag | handle -%}
+                {%- if room_h != '' -%}{%- assign m_url = collection.url | append: '/' | append: room_h | append: '+' | append: m_handle -%}{%- else -%}{%- assign m_url = collection.url | append: '/' | append: m_handle -%}{%- endif -%}
+                <a href="{{ m_url }}?sort_by={{ sort_by }}{{ price_q }}" class="chip{% if cur_mat == m_tag %} is-active{% endif %}">{{ m }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- endif -%}
       </div>
     {%- endif -%}
 
@@ -205,6 +248,7 @@
   "settings": [
     { "type": "checkbox", "id": "show_quick_filters", "label": "Show room and budget filter rows", "default": true },
     { "type": "text", "id": "rooms", "label": "Room tags (comma separated)", "default": "Living Room,Dining Room,Bedroom,Staircase & Foyer,Kitchen Island,Vanity & Bathroom" },
+    { "type": "text", "id": "materials", "label": "Materials (comma separated)", "info": "Matches product tags like Material: Glass", "default": "Crystal,Glass,Metal,Acrylic,Fabric,Wood & natural fibre,Marble" },
     { "type": "textarea", "id": "budgets", "label": "Budget ranges", "info": "One per line: Label|min|max in rupees. Leave max empty for no upper limit.", "default": "Under ₹3,000|0|3000\n₹3,000 – 10,000|3000|10000\n₹10,000 – 25,000|10000|25000\n₹25,000+|25000|" },
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
     { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
