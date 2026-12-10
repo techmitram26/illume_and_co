@@ -48,7 +48,7 @@
         { "value": "square", "label": "Square" },
         { "value": "portrait", "label": "Portrait" }
       ] },
-      { "type": "checkbox", "id": "card_hover_image", "label": "Show second image on hover", "default": true },
+      { "type": "checkbox", "id": "card_hover_image", "label": "Show second image on hover", "default": false },
       { "type": "checkbox", "id": "card_show_type", "label": "Show product type", "default": true },
       { "type": "checkbox", "id": "card_quick_add", "label": "Show quick add button", "default": true }
     ]

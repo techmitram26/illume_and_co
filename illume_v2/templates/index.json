@@ -57,7 +57,8 @@
         "heading": "Six ways to light a space",
         "link_label": "View all lighting",
         "alt_bg": false,
-        "compact": true
+        "compact": true,
+        "style": "icons"
       },
       "blocks": {
         "tile_1": {
@@ -126,7 +127,8 @@
         "kicker": "Featured",
         "heading": "Selected pieces",
         "link_label": "View all lighting"
-      }
+      },
+      "disabled": true
     },
     "architects": {
       "type": "image-with-text",
@@ -142,7 +144,8 @@
         "button_label": "Project enquiry",
         "button_link": "shopify://pages/architects-designers",
         "button_whatsapp": false
-      }
+      },
+      "disabled": true
     },
     "clients": {
       "type": "clients",
@@ -258,7 +261,7 @@
         "text": "Six spaces where light matters most, from bedside to entryway.",
         "link_label": "Shop all spaces",
         "alt_bg": true,
-        "show_products": true,
+        "show_products": false,
         "products_per_room": 3
       },
       "blocks": {
@@ -438,17 +441,104 @@
         "u3",
         "u4"
       ]
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "size": "small",
+        "speed": 44
+      },
+      "blocks": {
+        "w0": {
+          "type": "text",
+          "settings": {
+            "text": "Chandeliers",
+            "link": "shopify://collections/chandeliers"
+          }
+        },
+        "w1": {
+          "type": "text",
+          "settings": {
+            "text": "Pendants",
+            "link": "shopify://collections/pendant"
+          }
+        },
+        "w2": {
+          "type": "text",
+          "settings": {
+            "text": "Wall Lights",
+            "link": "shopify://collections/wall-lights"
+          }
+        },
+        "w3": {
+          "type": "text",
+          "settings": {
+            "text": "Ceiling Lights",
+            "link": "shopify://collections/ceiling-lights"
+          }
+        },
+        "w4": {
+          "type": "text",
+          "settings": {
+            "text": "Table Lamps",
+            "link": "shopify://collections/table-lamps"
+          }
+        },
+        "w5": {
+          "type": "text",
+          "settings": {
+            "text": "Fans & Fandeliers",
+            "link": "shopify://collections/fans-fandelier"
+          }
+        }
+      },
+      "block_order": [
+        "w0",
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    },
+    "bestsellers": {
+      "type": "product-orbit",
+      "settings": {
+        "kicker": "Bestsellers",
+        "heading": "Most loved pieces",
+        "text": "",
+        "products": [
+          "triple-ring-fan-light-il_ff_003",
+          "amber-bowl-pendant-il_pl_001",
+          "double-gold-ring-ceiling-light-il_cl_014",
+          "double-ended-crystal-wall-bar-il_wl_029",
+          "gold-pleated-table-lamp-il_tl_006",
+          "clear-blade-round-fan-light-il_ff_004",
+          "geometric-glass-pendant-trio-il_pl_023",
+          "lantern-wall-light-il_wl_028",
+          "wood-tone-petal-blade-ceiling-fan-il_ff_002",
+          "round-cage-pendant-il_pl_022",
+          "patterned-shade-table-lamp-il_tl_004",
+          "staggered-woven-pendant-trio-il_pl_021"
+        ],
+        "limit": 12,
+        "autoplay": true,
+        "button_label": "Shop all lighting",
+        "button_link": "shopify://collections/all"
+      }
     }
   },
   "order": [
     "hero",
+    "marquee",
     "elevate",
     "categories",
-    "featured",
+    "bestsellers",
     "lumen",
     "rooms",
-    "architects",
     "clients",
-    "showroom"
+    "showroom",
+    "featured",
+    "architects"
   ]
 }

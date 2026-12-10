@@ -13,7 +13,7 @@
       {%- endif -%}
     </div>
 
-    <div style="--n: {{ section.blocks.size }}" class="cats{% if section.settings.compact %} cats--compact{% elsif section.blocks.size == 6 or section.blocks.size == 3 %} cats--even{% endif %}">
+    <div style="--n: {{ section.blocks.size }}" class="cats{% if section.settings.style == 'icons' %} cats--icons{% endif %}{% if section.settings.compact %} cats--compact{% elsif section.blocks.size == 6 or section.blocks.size == 3 %} cats--even{% endif %}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign c = block.settings.collection
@@ -35,10 +35,28 @@
           endif
           assign title = block.settings.title | default: c.title
           assign fb_index = forloop.index0 | modulo: fallbacks.size
+          assign icon = block.settings.icon
+          if icon == 'auto' or icon == blank
+            assign key = block.settings.product_type | append: ' ' | append: title | downcase
+            assign icon = 'chandelier'
+            if key contains 'fan'
+              assign icon = 'fan'
+            elsif key contains 'pendant'
+              assign icon = 'pendant'
+            elsif key contains 'wall'
+              assign icon = 'wall'
+            elsif key contains 'ceiling'
+              assign icon = 'ceiling'
+            elsif key contains 'table' or key contains 'lamp'
+              assign icon = 'table'
+            endif
+          endif
         -%}
         <div class="cat" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
           <a href="{{ url }}" class="cat__link" {% if settings.enable_tilt %}data-tilt data-tilt-max="6"{% endif %}>
-            {%- if block.settings.image != blank -%}
+            {%- if section.settings.style == 'icons' -%}
+              <span class="cat__icon">{% render 'category-icon', name: icon %}</span>
+            {%- elsif block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 1400 | image_tag: class: 'cat__img', loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 25vw, 50vw', alt: title }}
             {%- elsif block.settings.asset != blank -%}
               <img class="cat__img" src="{{ block.settings.asset | asset_url }}" alt="{{ title | escape }}" width="1200" height="1200" loading="lazy">
@@ -64,6 +82,7 @@
 {
   "name": "Category tiles · 3D",
   "settings": [
+    { "type": "select", "id": "style", "label": "Tile style", "options": [{ "value": "icons", "label": "Line drawings" }, { "value": "photos", "label": "Photos" }], "default": "photos" },
     { "type": "checkbox", "id": "compact", "label": "Compact (all tiles in one row)", "default": true },
     { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shop by category" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Light, in every form" },
@@ -77,6 +96,7 @@
       "name": "Tile",
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "select", "id": "icon", "label": "Line drawing", "options": [{ "value": "auto", "label": "Automatic" }, { "value": "chandelier", "label": "Chandelier" }, { "value": "pendant", "label": "Pendant" }, { "value": "wall", "label": "Wall light" }, { "value": "ceiling", "label": "Ceiling light" }, { "value": "table", "label": "Table lamp" }, { "value": "fan", "label": "Fan" }], "default": "auto" },
         { "type": "text", "id": "title", "label": "Title (overrides collection title)" },
         { "type": "image_picker", "id": "image", "label": "Image (overrides collection image)" },
         { "type": "text", "id": "handle", "label": "Collection handle", "info": "Used when no collection is chosen, e.g. wall-lights" },

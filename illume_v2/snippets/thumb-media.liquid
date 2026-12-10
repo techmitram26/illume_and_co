@@ -1,0 +1,14 @@
+{%- comment -%} Echoes the index (0-based) in product.media of the white-background cutout, or the featured media. {%- endcomment -%}
+{%- liquid
+  assign idx = 0
+  for m in product.media
+    if m.media_type == 'image'
+      assign src = m.preview_image.src | downcase
+      if src contains 'cutout' or src contains 'white_background' or src contains 'background_removed'
+        assign idx = forloop.index0
+        break
+      endif
+    endif
+  endfor
+  echo idx
+-%}

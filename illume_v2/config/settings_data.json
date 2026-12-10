@@ -24,7 +24,7 @@
     "enable_reveal": false,
     "enable_grain": false,
     "card_ratio": "portrait",
-    "card_hover_image": true,
+    "card_hover_image": false,
     "card_show_type": true,
     "card_quick_add": true,
     "cart_type": "drawer",
