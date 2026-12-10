@@ -30,7 +30,7 @@
       </a>
       <div class="card__badges">
         {%- if product.available == false -%}
-          <span class="badge badge--dark">{{ 'products.sold_out' | t }}</span>
+          <span class="badge badge--soft">On enquiry</span>
         {%- elsif on_sale -%}
           <span class="badge">{{ 'products.sale' | t }}</span>
         {%- endif -%}

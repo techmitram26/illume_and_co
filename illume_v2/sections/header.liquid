@@ -94,7 +94,8 @@
               </div>
             </div>
           </li>
-          <li class="nav__item"><a class="nav__link" href="{% render 'page-url', handle: 'architects-designers' %}"><span>Commercial Lighting</span></a></li>
+          {%- assign commercial_handle = 'architects-designers' -%}{%- if pages['commercial-lighting'].id != blank -%}{%- assign commercial_handle = 'commercial-lighting' -%}{%- endif -%}
+          <li class="nav__item"><a class="nav__link" href="{% render 'page-url', handle: commercial_handle %}"><span>Commercial Lighting</span></a></li>
           {%- for row in brief_pages -%}
             {%- assign parts = row | split: '|' -%}
             <li class="nav__item"><a class="nav__link" href="{% render 'page-url', handle: parts[1] %}"><span>{{ parts[0] }}</span></a></li>
@@ -168,7 +169,8 @@
           </ul>
         </details>
       </li>
-      <li style="--i: 2"><a href="{% render 'page-url', handle: 'architects-designers' %}">Commercial Lighting</a></li>
+      {%- assign commercial_handle = 'architects-designers' -%}{%- if pages['commercial-lighting'].id != blank -%}{%- assign commercial_handle = 'commercial-lighting' -%}{%- endif -%}
+      <li style="--i: 2"><a href="{% render 'page-url', handle: commercial_handle %}">Commercial Lighting</a></li>
       {%- for row in brief_pages -%}
         {%- assign parts = row | split: '|' -%}
         <li style="--i: {{ forloop.index | plus: 2 }}"><a href="{% render 'page-url', handle: parts[1] %}">{{ parts[0] }}</a></li>

@@ -20,8 +20,8 @@
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "color_bg", "label": "Background (light cream)", "default": "#F4EEE4" },
-      { "type": "color", "id": "color_bg_alt", "label": "Alternate background (Cream)", "default": "#E9DDC9" },
+      { "type": "color", "id": "color_bg", "label": "Background (warm white)", "default": "#FBF8F3" },
+      { "type": "color", "id": "color_bg_alt", "label": "Alternate background (soft cream)", "default": "#F3ECE1" },
       { "type": "color", "id": "color_ink", "label": "Text (Deep Brown)", "default": "#46372F" },
       { "type": "color", "id": "color_muted", "label": "Muted text (Muted Bronze)", "default": "#88715C" },
       { "type": "color", "id": "color_accent", "label": "Accent (Champagne Bronze)", "default": "#C5A77D" },

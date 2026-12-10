@@ -1,0 +1,168 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "style": "light",
+        "kicker": "Commercial lighting",
+        "heading": "Lighting for hotels, retail, offices and projects",
+        "text": "<p>From a single statement chandelier to complete project lighting, we help hospitality, retail and commercial spaces choose the right fixtures. Share your requirements and our team will get back to you with options.</p>",
+        "button_label": "Send a project enquiry",
+        "button_link": "#enquiry"
+      }
+    },
+    "apps": {
+      "type": "applications",
+      "settings": {
+        "kicker": "Applications",
+        "heading": "Lighting for every kind of space",
+        "text": "",
+        "cta_label": "Enquire",
+        "alt_bg": false
+      },
+      "blocks": {
+        "a0": {
+          "type": "app",
+          "settings": {
+            "title": "Hotels & hospitality",
+            "text": "Lobbies, corridors, suites and banquet halls.",
+            "asset": "Il_CH_012_03_Wide_Use_Case.jpg"
+          }
+        },
+        "a1": {
+          "type": "app",
+          "settings": {
+            "title": "Restaurants & caf\u00e9s",
+            "text": "Statement pieces and warm, layered dining light.",
+            "asset": "Il_CH_002_03_Wide_Use_Case.jpg"
+          }
+        },
+        "a2": {
+          "type": "app",
+          "settings": {
+            "title": "Retail & showrooms",
+            "text": "Light that draws the eye to products and displays.",
+            "asset": "Il_CH_015_03_Wide_Use_Case.jpg"
+          }
+        },
+        "a3": {
+          "type": "app",
+          "settings": {
+            "title": "Offices & workspaces",
+            "text": "Reception areas, cabins and meeting rooms.",
+            "asset": "Il_CH_010_03_Wide_Use_Case.jpg"
+          }
+        },
+        "a4": {
+          "type": "app",
+          "settings": {
+            "title": "Villas & residential projects",
+            "text": "Complete lighting for homes, duplexes and developments.",
+            "asset": "Il_CH_001_03_Wide_Use_Case.jpg"
+          }
+        },
+        "a5": {
+          "type": "app",
+          "settings": {
+            "title": "Banquets & event spaces",
+            "text": "Grand chandeliers for large ceilings and celebrations.",
+            "asset": "Il_CH_013_03_Wide_Use_Case.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ]
+    },
+    "categories": {
+      "type": "category-tiles",
+      "settings": {
+        "compact": true,
+        "kicker": "Commercial categories",
+        "heading": "Browse the range",
+        "link_label": "View all lighting",
+        "alt_bg": true
+      },
+      "blocks": {
+        "t0": {
+          "type": "tile",
+          "settings": {
+            "title": "Chandeliers",
+            "handle": "chandeliers",
+            "product_type": "Chandeliers"
+          }
+        },
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "title": "Pendant Lights",
+            "handle": "pendant",
+            "product_type": "Pendant Lights"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "title": "Wall Lights",
+            "handle": "wall-lights",
+            "product_type": "Wall Lights"
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "title": "Ceiling Lights",
+            "handle": "ceiling-lights",
+            "product_type": "Ceiling Lights"
+          }
+        }
+      },
+      "block_order": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "anchor": "enquiry",
+        "kicker": "Commercial enquiry",
+        "heading": "Tell us about your project",
+        "text": "<p>Share your project type, location and the categories you need. We will be in touch with product options and project pricing.</p>",
+        "form_type": "project",
+        "show_details": true,
+        "hours": "",
+        "show_topic": false,
+        "project_link_label": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "apps",
+    "categories",
+    "form",
+    "main"
+  ]
+}

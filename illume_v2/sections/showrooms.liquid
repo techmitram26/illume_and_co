@@ -1,0 +1,96 @@
+{%- comment -%}
+  Showrooms: one card per location (photo, address, hours, phone, directions, book a visit).
+  One showroom shows as a wide feature card; two or more show as a grid.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign wa = settings.store_whatsapp | remove: ' ' | remove: '+' -%}
+<section class="showrooms section{% if s.alt_bg %} section--alt{% endif %}">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        {%- if s.kicker != blank -%}<p class="eyebrow">{{ s.kicker }}</p>{%- endif -%}
+        <h2 class="h2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="lead">{{ s.text }}</p>{%- endif -%}
+      </div>
+      {%- assign sr_url = s.link | default: pages['showrooms'].url -%}
+      {%- if s.link_label != blank and sr_url != blank and pages['showrooms'].id != blank -%}
+        <a href="{{ sr_url }}" class="link-arrow">{{ s.link_label }}{% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="showrooms__grid{% if section.blocks.size == 1 %} showrooms__grid--single{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign map_q = b.address | newline_to_br | strip_html | url_encode
+          assign map_url = b.map_link | default: 'https://maps.google.com/?q='
+          if b.map_link == blank
+            assign map_url = map_url | append: map_q
+          endif
+          assign msg = 'Hello Illume & Co, I would like to book a visit to your ' | append: b.name | append: ' showroom.' | url_encode
+        -%}
+        <article class="showroom-card" {{ block.shopify_attributes }}>
+          <div class="showroom-card__media">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: b.name }}
+            {%- elsif b.asset != blank -%}
+              <img src="{{ b.asset | asset_url }}" alt="{{ b.name | escape }}" width="1200" height="1200" loading="lazy">
+            {%- endif -%}
+            {%- if b.tag != blank -%}<span class="showroom-card__tag">{{ b.tag }}</span>{%- endif -%}
+          </div>
+          <div class="showroom-card__body">
+            {%- if b.city != blank -%}<p class="eyebrow">{{ b.city }}</p>{%- endif -%}
+            <h3 class="showroom-card__name">{{ b.name }}</h3>
+            <ul class="showroom-card__list">
+              {%- if b.address != blank -%}<li>{% render 'icon', name: 'pin' %}<span>{{ b.address | newline_to_br }}</span></li>{%- endif -%}
+              {%- if b.hours != blank -%}<li>{% render 'icon', name: 'clock' %}<span>{{ b.hours | newline_to_br }}</span></li>{%- endif -%}
+              {%- if b.phone != blank -%}<li>{% render 'icon', name: 'phone' %}<a href="tel:{{ b.phone | remove: ' ' | remove: '-' }}">{{ b.phone }}</a></li>{%- endif -%}
+            </ul>
+            <div class="showroom-card__actions">
+              {%- if wa != blank -%}
+                <a href="https://wa.me/{{ wa }}?text={{ msg }}" target="_blank" rel="noopener" class="btn btn--primary" data-track="showroom_whatsapp"><span>Book a visit</span>{% render 'icon', name: 'arrow' %}</a>
+              {%- endif -%}
+              {%- if b.address != blank or b.map_link != blank -%}
+                <a href="{{ map_url }}" target="_blank" rel="noopener" class="btn btn--outline"><span>Get directions</span></a>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Showrooms",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Visit us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Experience it in person" },
+    { "type": "text", "id": "text", "label": "Text", "default": "See, compare and switch on our lighting at a showroom near you." },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "alt_bg", "label": "Alternate background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "showroom",
+      "name": "Showroom",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Budhwar Peth" },
+        { "type": "text", "id": "city", "label": "City", "default": "Pune" },
+        { "type": "text", "id": "tag", "label": "Tag", "info": "e.g. Flagship" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "asset", "label": "Fallback theme image file" },
+        { "type": "textarea", "id": "address", "label": "Address" },
+        { "type": "textarea", "id": "hours", "label": "Hours" },
+        { "type": "text", "id": "phone", "label": "Phone" },
+        { "type": "url", "id": "map_link", "label": "Google Maps link", "info": "Optional. Uses the address when empty." }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Showrooms", "blocks": [{ "type": "showroom" }] }]
+}
+{% endschema %}

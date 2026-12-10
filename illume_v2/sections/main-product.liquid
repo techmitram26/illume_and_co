@@ -56,7 +56,7 @@
               {%- for media in product.media -%}
                 {%- assign is_active = false -%}
                 {%- if featured != blank and media.id == featured.id -%}{%- assign is_active = true -%}{%- elsif featured == blank and forloop.first -%}{%- assign is_active = true -%}{%- endif -%}
-                <div class="gallery__slide{% if is_active %} is-active{% endif %}" data-media-id="{{ media.id }}">
+                <div class="gallery__slide{% if is_active %} is-active{% endif %}" data-media-id="{{ media.id }}" data-zoom="{% if media.media_type == 'image' %}{{ media.preview_image | image_url: width: 2400 }}{% endif %}"{% if media.alt contains '[lit]' %} data-lit{% endif %}>
                   {%- case media.media_type -%}
                     {%- when 'video', 'external_video' -%}
                       {{ media | media_tag: autoplay: false, loop: true, controls: true }}
@@ -73,7 +73,26 @@
             <span class="card__glare" aria-hidden="true"></span>
             {%- if section.settings.show_lit_toggle -%}<span class="gallery__glow" aria-hidden="true"></span>{%- endif -%}
           </div>
-          {%- if section.settings.show_lit_toggle -%}
+          {%- liquid
+            assign has_lit = false
+            for media in product.media
+              if media.alt contains '[lit]'
+                assign has_lit = true
+              endif
+            endfor
+          -%}
+          <div class="gallery__tools gallery__tools--right">
+            {%- if has_lit -%}
+              <div class="onoff" role="group" aria-label="Light">
+                <button type="button" class="onoff__btn is-active" data-onoff="off">Off</button>
+                <button type="button" class="onoff__btn" data-onoff="on">{% render 'icon', name: 'bulb' %}On</button>
+              </div>
+            {%- endif -%}
+            {%- if product.media.size > 0 -%}
+              <button type="button" class="gallery__tool gallery__tool--icon" data-gallery-zoom aria-label="View full screen">{% render 'icon', name: 'search' %}</button>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.show_lit_toggle and has_lit == false -%}
           <div class="gallery__tools">
             <button type="button" class="gallery__tool" data-light-toggle aria-pressed="false" data-on="Light on" data-off="Preview lit">
               {% render 'icon', name: 'bulb' %}<span>Preview lit</span>
@@ -180,7 +199,22 @@
           {%- if m.specifications != blank -%}<div><dt>Specifications</dt><dd>{{ m.specifications.value | newline_to_br }}</dd></div>{%- endif -%}
           <div><dt>Availability</dt><dd>{%- if enquiry_mode -%}Available on enquiry{%- elsif product.available -%}In stock{%- else -%}Out of stock{%- endif -%}</dd></div>
         {%- endcapture -%}
-        <dl class="pdp__specs" data-reveal>{{ spec_rows }}</dl>
+        <dl class="pdp__specs" data-reveal data-specs>{{ spec_rows }}</dl>
+        {%- if m.dimensions != blank -%}
+          <div class="pdp__size">
+            <svg viewBox="0 0 220 170" aria-hidden="true" class="pdp__size-art">
+              <line x1="110" y1="6" x2="110" y2="40" />
+              <path d="M58 40 h104 l22 52 a6 6 0 0 1 -6 8 H42 a6 6 0 0 1 -6 -8 Z" />
+              <ellipse cx="110" cy="112" rx="26" ry="8" />
+              <g class="pdp__size-dim"><line x1="36" y1="134" x2="184" y2="134" /><path d="M42 129 l-6 5 6 5 M178 129 l6 5 -6 5" /></g>
+              <g class="pdp__size-dim"><line x1="200" y1="6" x2="200" y2="100" /><path d="M195 12 l5 -6 5 6 M195 94 l5 6 5 -6" /></g>
+            </svg>
+            <div>
+              <p class="pdp__size-label">Size</p>
+              <p class="pdp__size-value">{{ m.dimensions.value | newline_to_br }}</p>
+            </div>
+          </div>
+        {%- endif -%}
 
         <div class="pdp__accs">
           {%- if product.description != blank -%}
@@ -262,6 +296,14 @@
     ]
   }
 </script>
+
+<div class="lightbox" data-lightbox hidden aria-modal="true" role="dialog" aria-label="Product images">
+  <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close">{% render 'icon', name: 'close' %}</button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous image">{% render 'icon', name: 'arrow-left' %}</button>
+  <div class="lightbox__stage" data-lightbox-stage><img alt="" width="1600" height="1600" data-lightbox-img></div>
+  <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Next image">{% render 'icon', name: 'arrow' %}</button>
+  <p class="lightbox__count" data-lightbox-count></p>
+</div>
 
 {% schema %}
 {

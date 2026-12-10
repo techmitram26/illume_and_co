@@ -2,7 +2,7 @@
   assign phone_digits = settings.store_phone | remove: ' ' | remove: '-'
   assign map_q = settings.store_address | newline_to_br | strip_html | url_encode
 -%}
-<section class="section section--alt contact">
+<section class="section section--alt contact"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor }}"{% endif %}>
   <div class="container contact__grid">
     <div class="contact__info">
       {%- if section.settings.kicker != blank -%}<p class="eyebrow" data-reveal>{{ section.settings.kicker }}</p>{%- endif -%}
@@ -102,6 +102,7 @@
 {
   "name": "Contact form",
   "settings": [
+    { "type": "text", "id": "anchor", "label": "Section anchor id", "info": "e.g. enquiry, so links to #enquiry jump here" },
     { "type": "text", "id": "kicker", "label": "Kicker", "default": "Get in touch" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Let's light your space" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell us about your space and we'll help you choose the right pieces.</p>" },

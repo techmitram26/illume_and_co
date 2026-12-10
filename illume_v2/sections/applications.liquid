@@ -1,0 +1,63 @@
+{%- comment -%} Application cards (e.g. hotels, retail, offices), each leading to an enquiry. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="apps section{% if s.alt_bg %} section--alt{% endif %}" id="{{ s.anchor | default: section.id }}">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        {%- if s.kicker != blank -%}<p class="eyebrow">{{ s.kicker }}</p>{%- endif -%}
+        <h2 class="h2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="lead">{{ s.text }}</p>{%- endif -%}
+      </div>
+    </div>
+    <div class="apps__grid">
+      {%- for block in section.blocks -%}
+        {%- assign link = block.settings.link | default: s.default_link -%}
+        <a href="{{ link | default: '#enquiry' }}" class="app" {{ block.shopify_attributes }}>
+          <span class="app__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '500, 800, 1000', sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw', alt: block.settings.title }}
+            {%- elsif block.settings.asset != blank -%}
+              <img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="1200" height="1200" loading="lazy">
+            {%- endif -%}
+          </span>
+          <span class="app__body">
+            <span class="app__title">{{ block.settings.title }}</span>
+            {%- if block.settings.text != blank -%}<span class="app__text">{{ block.settings.text }}</span>{%- endif -%}
+            <span class="app__cta">{{ s.cta_label }}{% render 'icon', name: 'arrow' %}</span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Applications",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Applications" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Lighting for every kind of space" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "text", "id": "cta_label", "label": "Card link label", "default": "Enquire" },
+    { "type": "url", "id": "default_link", "label": "Default card link", "info": "Leave empty to jump to the enquiry form on this page." },
+    { "type": "text", "id": "anchor", "label": "Section anchor id" },
+    { "type": "checkbox", "id": "alt_bg", "label": "Alternate background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "app",
+      "name": "Application",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset", "label": "Fallback theme image file" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Hotels & hospitality" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [{ "name": "Applications", "blocks": [{ "type": "app" }, { "type": "app" }, { "type": "app" }] }]
+}
+{% endschema %}

@@ -841,3 +841,113 @@
     });
   });
 })();
+
+/* ---------------- Product page: zoom, lightbox, light on/off, spec table ---------------- */
+(function () {
+  const root = document.querySelector('[data-product]');
+  if (!root) return;
+  const gallery = root.querySelector('[data-gallery]');
+  const slides = gallery ? Array.from(gallery.querySelectorAll('.gallery__slide')) : [];
+  const thumbs = gallery ? Array.from(gallery.querySelectorAll('.gallery__thumb')) : [];
+  const activeIndex = () => Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
+  const show = (i) => { if (thumbs[i]) thumbs[i].click(); };
+
+  // Hover zoom (desktop, fine pointer)
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  slides.forEach((slide) => {
+    const img = slide.querySelector('img');
+    if (!img || !slide.dataset.zoom) return;
+    slide.addEventListener('mousemove', (e) => {
+      if (!fine.matches) return;
+      const r = slide.getBoundingClientRect();
+      img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+      slide.classList.add('is-zoomed');
+    });
+    slide.addEventListener('mouseleave', () => slide.classList.remove('is-zoomed'));
+    slide.addEventListener('click', () => openLightbox(slides.indexOf(slide)));
+  });
+
+  // Full-screen lightbox
+  const lb = document.querySelector('[data-lightbox]');
+  const lbImg = lb && lb.querySelector('[data-lightbox-img]');
+  const lbCount = lb && lb.querySelector('[data-lightbox-count]');
+  const zoomable = slides.filter((s) => s.dataset.zoom);
+  let lbIndex = 0;
+  function render() {
+    const s = zoomable[lbIndex];
+    if (!s) return;
+    lbImg.src = s.dataset.zoom;
+    lbImg.alt = (s.querySelector('img') || {}).alt || '';
+    lbImg.classList.remove('is-zoomed');
+    if (lbCount) lbCount.textContent = (lbIndex + 1) + ' / ' + zoomable.length;
+  }
+  function openLightbox(i) {
+    if (!lb || !zoomable.length) return;
+    const target = slides[i];
+    lbIndex = Math.max(0, zoomable.indexOf(target));
+    render();
+    lb.hidden = false;
+    document.body.classList.add('is-locked');
+    lb.querySelector('[data-lightbox-close]').focus();
+  }
+  function closeLightbox() { if (!lb) return; lb.hidden = true; document.body.classList.remove('is-locked'); }
+  function step(d) { lbIndex = (lbIndex + d + zoomable.length) % zoomable.length; render(); }
+  if (lb) {
+    lb.querySelector('[data-lightbox-close]').addEventListener('click', closeLightbox);
+    lb.querySelector('[data-lightbox-prev]').addEventListener('click', () => step(-1));
+    lb.querySelector('[data-lightbox-next]').addEventListener('click', () => step(1));
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.matches('[data-lightbox-stage]')) closeLightbox(); });
+    lbImg.addEventListener('click', (e) => {
+      const r = lbImg.getBoundingClientRect();
+      lbImg.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+      lbImg.classList.toggle('is-zoomed');
+    });
+    let sx = null;
+    lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
+    document.addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+  }
+  root.querySelector('[data-gallery-zoom]')?.addEventListener('click', () => openLightbox(activeIndex()));
+
+  // Real light on/off: switches between the first unlit image and the image whose alt text has [lit]
+  const onoff = root.querySelectorAll('[data-onoff]');
+  if (onoff.length) {
+    const litIndex = slides.findIndex((s) => s.hasAttribute('data-lit'));
+    const offIndex = Math.max(0, slides.findIndex((s) => !s.hasAttribute('data-lit')));
+    onoff.forEach((b) => b.addEventListener('click', () => {
+      const on = b.dataset.onoff === 'on';
+      onoff.forEach((x) => x.classList.toggle('is-active', x === b));
+      show(on ? litIndex : offIndex);
+    }));
+    thumbs.forEach((t, i) => t.addEventListener('click', () => {
+      onoff.forEach((x) => x.classList.toggle('is-active', (x.dataset.onoff === 'on') === (i === litIndex)));
+    }));
+  }
+
+  // Move the "Technical Specifications" table from the description into the spec list
+  const specs = root.querySelector('[data-specs]');
+  const wrap = root.querySelector('.acc__body .product-specs-wrapper');
+  if (specs && wrap) {
+    const have = Array.from(specs.querySelectorAll('dt')).map((d) => d.textContent.trim().toLowerCase());
+    const skip = ['sku / model', 'category', 'hsn code (gst)'];
+    const last = specs.lastElementChild;
+    wrap.querySelectorAll('tr').forEach((tr) => {
+      const c = tr.querySelectorAll('td, th');
+      if (c.length < 2) return;
+      const k = c[0].textContent.trim();
+      const v = c[1].textContent.trim();
+      if (!k || !v || skip.includes(k.toLowerCase()) || have.includes(k.toLowerCase())) return;
+      const row = document.createElement('div');
+      const dt = document.createElement('dt'); dt.textContent = k.replace('Color Temperature (CCT)', 'Colour temperature');
+      const dd = document.createElement('dd'); dd.textContent = v;
+      row.append(dt, dd);
+      specs.insertBefore(row, last);
+    });
+    wrap.remove();
+  }
+})();

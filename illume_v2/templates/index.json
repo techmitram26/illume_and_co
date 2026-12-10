@@ -56,7 +56,7 @@
         "kicker": "Explore lighting",
         "heading": "Six ways to light a space",
         "link_label": "View all lighting",
-        "alt_bg": true,
+        "alt_bg": false,
         "compact": true
       },
       "blocks": {
@@ -131,7 +131,7 @@
     "architects": {
       "type": "image-with-text",
       "settings": {
-        "style": "dark",
+        "style": "light",
         "reverse": false,
         "fallback_image": "illume-room-living.jpg",
         "show_float": false,
@@ -333,17 +333,32 @@
       ]
     },
     "showroom": {
-      "type": "image-with-text",
+      "type": "showrooms",
       "settings": {
-        "fallback_image": "illume-room-foyer.jpg",
-        "kicker": "The Pune showroom",
-        "heading": "See it in person",
-        "text": "<p>Visit our Budhwar Peth showroom to see the collection up close, or send us a product or project enquiry.</p>",
-        "bullets": "",
-        "button_label": "Contact us",
-        "button_whatsapp": false,
-        "button_link": "shopify://pages/contact"
-      }
+        "kicker": "Visit us",
+        "heading": "Experience it in person",
+        "text": "See, compare and switch on our lighting at our showroom.",
+        "link_label": "All showrooms",
+        "link": "shopify://pages/showrooms",
+        "alt_bg": true
+      },
+      "blocks": {
+        "s1": {
+          "type": "showroom",
+          "settings": {
+            "name": "Budhwar Peth",
+            "city": "Pune",
+            "tag": "Flagship",
+            "asset": "Il_CH_001_03_Wide_Use_Case.jpg",
+            "address": "354, Budhwar Peth, Near Pasodya Vithoba Temple, Pune, Maharashtra 411002",
+            "hours": "Monday \u2013 Saturday: 10:30 AM \u2013 8:30 PM\nSunday: 11:00 AM \u2013 6:30 PM",
+            "phone": "+91 90824 88085"
+          }
+        }
+      },
+      "block_order": [
+        "s1"
+      ]
     },
     "elevate": {
       "type": "elevate",

@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "style": "light",
+        "kicker": "Showrooms",
+        "heading": "Experience our lighting in person",
+        "text": "<p>Lighting is best experienced in person. Visit a showroom to see fixtures switched on, compare finishes and colour temperatures, and talk to our team about your space.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "showrooms": {
+      "type": "showrooms",
+      "settings": {
+        "kicker": "",
+        "heading": "Our showrooms",
+        "text": "",
+        "link_label": "",
+        "alt_bg": false
+      },
+      "blocks": {
+        "s1": {
+          "type": "showroom",
+          "settings": {
+            "name": "Budhwar Peth",
+            "city": "Pune",
+            "tag": "Flagship",
+            "asset": "Il_CH_001_03_Wide_Use_Case.jpg",
+            "address": "354, Budhwar Peth, Near Pasodya Vithoba Temple, Pune, Maharashtra 411002",
+            "hours": "Monday \u2013 Saturday: 10:30 AM \u2013 8:30 PM\nSunday: 11:00 AM \u2013 6:30 PM",
+            "phone": "+91 90824 88085"
+          }
+        }
+      },
+      "block_order": [
+        "s1"
+      ]
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "showrooms",
+    "main"
+  ]
+}
