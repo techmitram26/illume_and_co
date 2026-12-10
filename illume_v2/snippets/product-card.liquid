@@ -11,7 +11,7 @@
     assign second = product.media[1]
     assign main_alt = product.featured_media.alt | default: product.title
     assign on_sale = false
-    if product.compare_at_price > product.price
+    if settings.show_sale_badge and product.compare_at_price > product.price
       assign on_sale = true
     endif
   -%}

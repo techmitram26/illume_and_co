@@ -13,7 +13,7 @@
       {%- endif -%}
     </div>
 
-    <div class="cats{% if section.settings.compact %} cats--compact{% elsif section.blocks.size == 6 or section.blocks.size == 3 %} cats--even{% endif %}">
+    <div style="--n: {{ section.blocks.size }}" class="cats{% if section.settings.compact %} cats--compact{% elsif section.blocks.size == 6 or section.blocks.size == 3 %} cats--even{% endif %}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign c = block.settings.collection
@@ -40,14 +40,15 @@
           <a href="{{ url }}" class="cat__link" {% if settings.enable_tilt %}data-tilt data-tilt-max="6"{% endif %}>
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 1400 | image_tag: class: 'cat__img', loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 25vw, 50vw', alt: title }}
+            {%- elsif block.settings.asset != blank -%}
+              <img class="cat__img" src="{{ block.settings.asset | asset_url }}" alt="{{ title | escape }}" width="1200" height="1200" loading="lazy">
             {%- elsif c.featured_image -%}
               {{ c.featured_image | image_url: width: 1400 | image_tag: class: 'cat__img', loading: 'lazy', widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 25vw, 50vw', alt: title }}
             {%- else -%}
-              <img class="cat__img" src="{{ fallbacks[fb_index] | asset_url }}" alt="{{ title | escape }}" width="1200" height="1200" loading="lazy">
+              <img class="cat__img" src="{{ block.settings.asset | default: fallbacks[fb_index] | asset_url }}" alt="{{ title | escape }}" width="1200" height="1200" loading="lazy">
             {%- endif -%}
             <div class="cat__body">
               <div>
-                <span class="cat__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}{% if c.products_count > 0 %} · {{ c.products_count }} designs{% endif %}</span>
                 <h3 class="cat__title">{{ title }}</h3>
               </div>
               <span class="cat__go">{% render 'icon', name: 'arrow' %}</span>
@@ -80,7 +81,8 @@
         { "type": "image_picker", "id": "image", "label": "Image (overrides collection image)" },
         { "type": "text", "id": "handle", "label": "Collection handle", "info": "Used when no collection is chosen, e.g. wall-lights" },
         { "type": "text", "id": "product_type", "label": "Product type to link to", "info": "Used when no collection is chosen, e.g. Chandeliers" },
-        { "type": "url", "id": "link", "label": "Link (overrides everything)" }
+        { "type": "url", "id": "link", "label": "Link (overrides everything)" },
+        { "type": "text", "id": "asset", "label": "Fallback theme image file", "info": "Used when no image is set, e.g. illume-room-living.jpg" }
       ]
     }
   ],

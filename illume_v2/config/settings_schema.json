@@ -33,11 +33,12 @@
     "name": "Motion & 3D",
     "settings": [
       { "type": "paragraph", "content": "All motion turns off automatically for visitors who ask their device for reduced motion." },
-      { "type": "checkbox", "id": "enable_loader", "label": "Show intro curtain (first visit per session)", "default": true },
-      { "type": "checkbox", "id": "enable_cursor", "label": "Show light-glow cursor (desktop)", "default": true },
+      { "type": "checkbox", "id": "enable_loader", "label": "Show intro curtain (first visit per session)", "default": false },
+      { "type": "checkbox", "id": "enable_cursor", "label": "Show light-glow cursor (desktop)", "default": false },
       { "type": "checkbox", "id": "enable_tilt", "label": "3D tilt on product cards and images", "default": true },
-      { "type": "checkbox", "id": "enable_reveal", "label": "Reveal sections on scroll", "default": true },
-      { "type": "checkbox", "id": "enable_grain", "label": "Subtle film grain texture", "default": true }
+      { "type": "checkbox", "id": "enable_reveal", "label": "Reveal sections on scroll", "default": false },
+      { "type": "checkbox", "id": "enable_grain", "label": "Subtle film grain texture", "default": false },
+      { "type": "checkbox", "id": "show_sale_badge", "label": "Show SALE badge on product cards", "default": false }
     ]
   },
   {
@@ -66,9 +67,9 @@
   {
     "name": "Contact",
     "settings": [
-      { "type": "text", "id": "store_phone", "label": "Phone", "default": "+91 89834 04458" },
+      { "type": "text", "id": "store_phone", "label": "Phone", "default": "+91 90824 88085" },
       { "type": "text", "id": "store_whatsapp", "label": "WhatsApp number (digits with country code)", "default": "918983404458" },
-      { "type": "text", "id": "store_email", "label": "Email", "default": "enlighteningworld01@gmail.com" },
+      { "type": "text", "id": "store_email", "label": "Email", "default": "illumenco@gmail.com" },
       { "type": "textarea", "id": "store_address", "label": "Showroom address", "default": "354, Budhwar Peth, Near Pasodya Vithoba Temple, Pune, Maharashtra 411002" },
       { "type": "checkbox", "id": "enable_whatsapp", "label": "Show floating WhatsApp button", "default": true }
     ]

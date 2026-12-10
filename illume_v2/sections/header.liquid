@@ -19,7 +19,7 @@
 
     <nav class="header__nav" aria-label="Primary">
       <ul class="nav">
-        {%- if menu.links.size > 0 -%}
+        {%- if section.settings.nav_source == 'menu' and menu.links.size > 0 -%}
           {%- for link in menu.links -%}
             <li class="nav__item{% if link.links.size > 0 %} has-mega{% endif %}">
               <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}" {% if link.links.size > 0 %}aria-haspopup="true" aria-expanded="false"{% endif %}>
@@ -61,9 +61,10 @@
           {%- endfor -%}
         {%- else -%}
           {%- assign brief_cats = 'Wall Lights|wall-lights|Wall Lights,Chandeliers|chandeliers|Chandeliers,Pendant Lights|pendant|Pendant Lights,Ceiling Lights|ceiling-lights|Ceiling Lights,Table Lamps|table-lamps|Table Lamps,Fans & Fan Lights|fans-fandelier|Fandelier' | split: ',' -%}
-          {%- assign brief_pages = 'Our Story|about-us,Projects / Inspiration|projects,For Architects & Designers|architects-designers,Contact|contact' | split: ',' -%}
+          {%- assign brief_pages = 'Our Story|about-us,Contact|contact' | split: ',' -%}
+          {%- assign brief_rooms = 'Living Room|living-room-lighting,Dining Room|dining-room-lighting,Bedroom|bedroom-lighting,Staircase & Foyer|staircase-foyer-lighting,Kitchen Island|kitchen-island-lighting,Vanity & Bathroom|vanity-bathroom-lighting' | split: ',' -%}
           <li class="nav__item has-mega">
-            <a href="{{ routes.collections_url }}" class="nav__link" aria-haspopup="true" aria-expanded="false"><span>Shop Lighting</span>{% render 'icon', name: 'chevron' %}</a>
+            <a href="{{ routes.collections_url }}" class="nav__link" aria-haspopup="true" aria-expanded="false"><span>Shop by Type</span>{% render 'icon', name: 'chevron' %}</a>
             <div class="mega">
               <div class="mega__inner container">
                 <div class="mega__cols">
@@ -77,6 +78,23 @@
               </div>
             </div>
           </li>
+          <li class="nav__item has-mega">
+            <a href="{{ routes.all_products_collection_url }}" class="nav__link" aria-haspopup="true" aria-expanded="false"><span>Shop by Room</span>{% render 'icon', name: 'chevron' %}</a>
+            <div class="mega">
+              <div class="mega__inner container">
+                <div class="mega__cols">
+                  {%- for row in brief_rooms -%}
+                    {%- assign parts = row | split: '|' -%}
+                    {%- assign rc = collections[parts[1]] -%}
+                    {%- if rc.id != blank -%}
+                      <div class="mega__col" style="--i: {{ forloop.index0 }}"><a href="{{ rc.url }}" class="mega__heading">{{ parts[0] }}</a></div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="{% render 'page-url', handle: 'architects-designers' %}"><span>Commercial Lighting</span></a></li>
           {%- for row in brief_pages -%}
             {%- assign parts = row | split: '|' -%}
             <li class="nav__item"><a class="nav__link" href="{% render 'page-url', handle: parts[1] %}"><span>{{ parts[0] }}</span></a></li>
@@ -105,7 +123,7 @@
     <button type="button" class="icon-btn" data-menu-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
   </div>
   <ul class="mobile-menu__list">
-    {%- if menu.links.size > 0 -%}
+    {%- if section.settings.nav_source == 'menu' and menu.links.size > 0 -%}
       {%- for link in menu.links -%}
         <li style="--i: {{ forloop.index0 }}">
           {%- if link.links.size > 0 -%}
@@ -125,10 +143,11 @@
       {%- endfor -%}
     {%- else -%}
       {%- assign brief_cats = 'Wall Lights|wall-lights|Wall Lights,Chandeliers|chandeliers|Chandeliers,Pendant Lights|pendant|Pendant Lights,Ceiling Lights|ceiling-lights|Ceiling Lights,Table Lamps|table-lamps|Table Lamps,Fans & Fan Lights|fans-fandelier|Fandelier' | split: ',' -%}
-      {%- assign brief_pages = 'Our Story|about-us,Projects / Inspiration|projects,For Architects & Designers|architects-designers,Contact|contact' | split: ',' -%}
+      {%- assign brief_pages = 'Our Story|about-us,Contact|contact' | split: ',' -%}
+          {%- assign brief_rooms = 'Living Room|living-room-lighting,Dining Room|dining-room-lighting,Bedroom|bedroom-lighting,Staircase & Foyer|staircase-foyer-lighting,Kitchen Island|kitchen-island-lighting,Vanity & Bathroom|vanity-bathroom-lighting' | split: ',' -%}
       <li style="--i: 0">
         <details>
-          <summary><span>Shop Lighting</span>{% render 'icon', name: 'plus' %}</summary>
+          <summary><span>Shop by Type</span>{% render 'icon', name: 'plus' %}</summary>
           <ul>
             {%- for row in brief_cats -%}
               {%- assign parts = row | split: '|' -%}
@@ -137,9 +156,22 @@
           </ul>
         </details>
       </li>
+      <li style="--i: 1">
+        <details>
+          <summary><span>Shop by Room</span>{% render 'icon', name: 'plus' %}</summary>
+          <ul>
+            {%- for row in brief_rooms -%}
+              {%- assign parts = row | split: '|' -%}
+              {%- assign rc = collections[parts[1]] -%}
+              {%- if rc.id != blank -%}<li><a href="{{ rc.url }}">{{ parts[0] }}</a></li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </details>
+      </li>
+      <li style="--i: 2"><a href="{% render 'page-url', handle: 'architects-designers' %}">Commercial Lighting</a></li>
       {%- for row in brief_pages -%}
         {%- assign parts = row | split: '|' -%}
-        <li style="--i: {{ forloop.index }}"><a href="{% render 'page-url', handle: parts[1] %}">{{ parts[0] }}</a></li>
+        <li style="--i: {{ forloop.index | plus: 2 }}"><a href="{% render 'page-url', handle: parts[1] %}">{{ parts[0] }}</a></li>
       {%- endfor -%}
     {%- endif -%}
   </ul>
@@ -153,6 +185,10 @@
 {
   "name": "Header",
   "settings": [
+    { "type": "select", "id": "nav_source", "label": "Navigation", "default": "theme", "options": [
+      { "value": "theme", "label": "Built-in (Type, Room, Commercial, Story, Contact)" },
+      { "value": "menu", "label": "Shopify menu below" }
+    ] },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "checkbox", "id": "transparent_home", "label": "Transparent over homepage hero", "default": true },
     { "type": "header", "content": "Mega menu feature card" },

@@ -1,0 +1,160 @@
+{%- comment -%}
+  "Curated for the Room", rebuilt from the original Ambika Lights theme.
+  Hover (desktop) or tap a room tile to widen it; the panel below shows that room's text and products.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="rooms-acc section{% if s.alt_bg %} section--alt{% endif %}" data-rooms-acc>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        {%- if s.kicker != blank -%}<p class="eyebrow">{{ s.kicker }}</p>{%- endif -%}
+        <h2 class="h2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p class="lead">{{ s.text }}</p>{%- endif -%}
+      </div>
+      {%- if s.link_label != blank -%}
+        <a href="{{ s.link | default: routes.all_products_collection_url }}" class="link-arrow">{{ s.link_label }}{% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="rooms-acc__pills" role="tablist" aria-label="Rooms">
+      {%- for block in section.blocks -%}
+        <button type="button" class="rooms-acc__pill{% if forloop.first %} is-active{% endif %}" data-room-key="{{ block.id }}">{{ block.settings.title }}</button>
+      {%- endfor -%}
+    </div>
+
+    <div class="rooms-acc__strip">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = collections[block.settings.handle]
+          assign url = routes.all_products_collection_url
+          if c.id != blank
+            assign url = c.url
+          endif
+        -%}
+        <div class="rooms-acc__tile{% if forloop.first %} is-active{% endif %}" data-room-key="{{ block.id }}" tabindex="0" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1400 | image_tag: class: 'rooms-acc__img', loading: 'lazy', widths: '600, 900, 1400', sizes: '(min-width: 990px) 50vw, 80vw', alt: block.settings.title }}
+          {%- else -%}
+            <img class="rooms-acc__img" src="{{ block.settings.asset | default: 'Il_CH_001_03_Wide_Use_Case.jpg' | asset_url }}" alt="{{ block.settings.title | escape }}" width="1200" height="1200" loading="lazy">
+          {%- endif -%}
+          <span class="rooms-acc__label">{{ block.settings.title }}</span>
+          <div class="rooms-acc__content">
+            {%- if block.settings.tag != blank -%}<span class="rooms-acc__tag">{{ block.settings.tag }}</span>{%- endif -%}
+            <h3 class="rooms-acc__title">{{ block.settings.title }}</h3>
+            <a href="{{ url }}" class="btn btn--light rooms-acc__btn"><span>Shop</span>{% render 'icon', name: 'arrow' %}</a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if s.show_products -%}
+      <div class="rooms-acc__panels">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign c = collections[block.settings.handle]
+            assign url = routes.all_products_collection_url
+            if c.id != blank
+              assign url = c.url
+            endif
+          -%}
+          <div class="rooms-acc__panel{% if forloop.first %} is-active{% endif %}" data-room-panel="{{ block.id }}" role="tabpanel">
+            <div class="rooms-acc__copy">
+              <h3 class="h3">Shop the {{ block.settings.title }}</h3>
+              {%- if block.settings.text != blank -%}<p class="muted">{{ block.settings.text }}</p>{%- endif -%}
+              <a href="{{ url }}" class="link-arrow">Shop {{ block.settings.title }} lighting{% render 'icon', name: 'arrow' %}</a>
+            </div>
+            <div class="rooms-acc__products">
+              {%- if c.id != blank and c.products_count > 0 -%}
+                {%- for product in c.products limit: s.products_per_room -%}
+                  <a href="{{ product.url }}" class="rooms-acc__product">
+                    <span class="rooms-acc__product-media">
+                      {%- if product.featured_image -%}
+                        {{ product.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '300, 500', sizes: '220px', alt: product.title }}
+                      {%- endif -%}
+                    </span>
+                    <span class="rooms-acc__product-type">{{ product.type }}</span>
+                    <span class="rooms-acc__product-title">{{ product.title }}</span>
+                    {%- if product.price > 0 -%}<span class="rooms-acc__product-price">{{ product.price | money }}</span>{%- endif -%}
+                  </a>
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    while (root && !root.matches('[data-rooms-acc]')) root = root.previousElementSibling;
+    if (!root) return;
+    var tiles = root.querySelectorAll('.rooms-acc__tile');
+    var pills = root.querySelectorAll('.rooms-acc__pill');
+    var panels = root.querySelectorAll('.rooms-acc__panel');
+    var desktop = matchMedia('(min-width: 750px) and (hover: hover)');
+    function set(key, scroll) {
+      tiles.forEach(function (t) {
+        var on = t.dataset.roomKey === key;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on);
+        if (on && scroll && !desktop.matches) {
+          setTimeout(function () {
+            var strip = t.parentElement;
+            strip.scrollBy({ left: t.getBoundingClientRect().left - strip.getBoundingClientRect().left - 8, behavior: 'smooth' });
+          }, 650);
+        }
+      });
+      pills.forEach(function (p) {
+        var on = p.dataset.roomKey === key;
+        p.classList.toggle('is-active', on);
+        if (on && scroll && !desktop.matches) p.parentElement.scrollBy({ left: p.getBoundingClientRect().left - p.parentElement.getBoundingClientRect().left - 20, behavior: 'smooth' });
+      });
+      panels.forEach(function (p) { p.classList.toggle('is-active', p.dataset.roomPanel === key); });
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener('mouseenter', function () { if (desktop.matches) set(t.dataset.roomKey); });
+      t.addEventListener('focus', function () { set(t.dataset.roomKey); });
+      t.addEventListener('click', function (e) { if (!e.target.closest('a')) set(t.dataset.roomKey, true); });
+    });
+    pills.forEach(function (p) { p.addEventListener('click', function () { set(p.dataset.roomKey, true); }); });
+    document.addEventListener('shopify:block:select', function (e) {
+      if (root.querySelector('[data-room-key="' + e.detail.blockId + '"]')) set(e.detail.blockId, true);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Rooms · expanding tiles",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shop by room" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Curated for the Room" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Six spaces where light matters most, from bedside to entryway." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all spaces" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "alt_bg", "label": "Alternate background", "default": true },
+    { "type": "checkbox", "id": "show_products", "label": "Show room products under the tiles", "default": true },
+    { "type": "range", "id": "products_per_room", "label": "Products per room", "min": 2, "max": 4, "step": 1, "default": 3 }
+  ],
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Room name", "default": "Living Room" },
+        { "type": "text", "id": "handle", "label": "Collection handle", "default": "living-room-lighting" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset", "label": "Fallback theme image file" },
+        { "type": "text", "id": "tag", "label": "Small tag on the open tile", "default": "Curated pick" },
+        { "type": "textarea", "id": "text", "label": "Room description" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Rooms · expanding tiles", "blocks": [{ "type": "room" }, { "type": "room" }, { "type": "room" }] }]
+}
+{% endschema %}

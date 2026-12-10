@@ -13,7 +13,7 @@
               <img class="cat__img" src="{{ fbs[fb] | asset_url }}" alt="{{ c.title | escape }}" width="1200" height="1200" loading="lazy">
             {%- endif -%}
             <div class="cat__body">
-              <div><span class="cat__num">{{ c.products_count }} designs</span><h2 class="cat__title">{{ c.title }}</h2></div>
+              <div><h2 class="cat__title">{{ c.title }}</h2></div>
               <span class="cat__go">{% render 'icon', name: 'arrow' %}</span>
             </div>
           </a>

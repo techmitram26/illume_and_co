@@ -42,7 +42,6 @@
             <div class="footer__col" data-reveal style="--i: {{ forloop.index }}" {{ block.shopify_attributes }}>
               <h3 class="footer__title">{{ block.settings.title }}</h3>
               <ul class="footer__contact">
-                {%- if settings.store_address != blank -%}<li>{% render 'icon', name: 'pin' %}<span>{{ settings.store_address }}</span></li>{%- endif -%}
                 {%- if settings.store_phone != blank -%}<li><a href="tel:{{ settings.store_phone | remove: ' ' }}">{{ settings.store_phone }}</a></li>{%- endif -%}
                 {%- if settings.store_email != blank -%}<li><a href="mailto:{{ settings.store_email }}">{{ settings.store_email }}</a></li>{%- endif -%}
                 {%- if block.settings.hours != blank -%}<li><span>{{ block.settings.hours }}</span></li>{%- endif -%}

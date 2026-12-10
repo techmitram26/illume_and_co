@@ -43,18 +43,11 @@
         "button_1_label": "Explore Lighting",
         "button_1_link": "shopify://collections/all",
         "button_2_label": "Visit Pune Showroom",
-        "button_2_link": "shopify://pages/contact"
-      }
-    },
-    "intro": {
-      "type": "rich-text",
-      "settings": {
-        "style": "light",
-        "kicker": "Illume & Co.",
-        "heading": "A curated destination for lighting",
-        "text": "<p>Illume & Co. brings together architectural and decorative lighting from selected brands and manufacturers, chosen for the character and atmosphere it brings to a space.</p>",
-        "button_label": "",
-        "button_link": ""
+        "button_2_link": "shopify://pages/contact",
+        "subtitle": "Curated decorative and architectural lighting for homes and spaces.",
+        "metric_1_value": "",
+        "metric_2_value": "",
+        "metric_3_value": ""
       }
     },
     "categories": {
@@ -149,33 +142,6 @@
         "button_label": "Project enquiry",
         "button_link": "shopify://pages/architects-designers",
         "button_whatsapp": false
-      }
-    },
-    "story": {
-      "type": "image-with-text",
-      "settings": {
-        "style": "light",
-        "reverse": true,
-        "fallback_image": "illume-room-dining.jpg",
-        "show_float": false,
-        "kicker": "Our story",
-        "heading": "Designed to elevate",
-        "text": "<p>We believe the right light changes how a room feels. Every piece in our collection is selected for its design, finish and the atmosphere it creates.</p>",
-        "bullets": "",
-        "button_label": "Read our story",
-        "button_link": "shopify://pages/about-us",
-        "button_whatsapp": false
-      }
-    },
-    "enquire": {
-      "type": "rich-text",
-      "settings": {
-        "style": "alt",
-        "kicker": "Enquire",
-        "heading": "Looking for a product, or lighting for a project?",
-        "text": "<p>Send a product enquiry or tell us about your project.</p>",
-        "button_label": "Contact us",
-        "button_link": "shopify://pages/contact"
       }
     },
     "clients": {
@@ -278,110 +244,82 @@
         "c9"
       ]
     },
-    "marquee": {
-      "type": "marquee",
-      "settings": {
-        "speed": 40
-      },
-      "blocks": {
-        "word_1": {
-          "type": "text",
-          "settings": {
-            "text": "Chandeliers"
-          }
-        },
-        "word_2": {
-          "type": "text",
-          "settings": {
-            "text": "Pendants",
-            "outline": true
-          }
-        },
-        "word_3": {
-          "type": "text",
-          "settings": {
-            "text": "Wall lights"
-          }
-        },
-        "word_4": {
-          "type": "text",
-          "settings": {
-            "text": "Fandeliers",
-            "outline": true
-          }
-        },
-        "word_5": {
-          "type": "text",
-          "settings": {
-            "text": "Ceiling lights"
-          }
-        },
-        "word_6": {
-          "type": "text",
-          "settings": {
-            "text": "Table lamps",
-            "outline": true
-          }
-        }
-      },
-      "block_order": [
-        "word_1",
-        "word_2",
-        "word_3",
-        "word_4",
-        "word_5",
-        "word_6"
-      ]
-    },
     "lumen": {
       "type": "light-switch",
       "settings": {
         "text": "Many Illume fixtures switch between warm, neutral and cool white. Flip the switch and choose a mood to see how a room changes after dark."
       }
     },
-    "orbit": {
-      "type": "product-orbit",
-      "settings": {
-        "limit": 10
-      }
-    },
     "rooms": {
-      "type": "rooms-scroll",
-      "settings": {},
+      "type": "room-accordion",
+      "settings": {
+        "kicker": "Shop by room",
+        "heading": "Curated for the Room",
+        "text": "Six spaces where light matters most, from bedside to entryway.",
+        "link_label": "Shop all spaces",
+        "alt_bg": true,
+        "show_products": true,
+        "products_per_room": 3
+      },
       "blocks": {
         "room_1": {
           "type": "room",
           "settings": {
-            "title": "Living room",
-            "tag": "Living Room"
+            "title": "Bedroom",
+            "handle": "bedroom-lighting",
+            "asset": "Il_CH_005_03_Wide_Use_Case.jpg",
+            "tag": "Curated pick",
+            "text": "Soft, low light for winding down: fixtures chosen for restful rooms and warm evenings."
           }
         },
         "room_2": {
           "type": "room",
           "settings": {
-            "title": "Dining room",
-            "tag": "Dining Room"
+            "title": "Dining Room",
+            "handle": "dining-room-lighting",
+            "asset": "Il_CH_002_03_Wide_Use_Case.jpg",
+            "tag": "Curated pick",
+            "text": "Statement centrepieces that bring sparkle and warmth to the dining table."
           }
         },
         "room_3": {
           "type": "room",
           "settings": {
-            "title": "Bedroom",
-            "tag": "Bedroom"
+            "title": "Living Room",
+            "handle": "living-room-lighting",
+            "asset": "Il_CH_001_03_Wide_Use_Case.jpg",
+            "tag": "Curated pick",
+            "text": "Layered ambient light for living spaces, high ceilings and relaxed evenings."
           }
         },
         "room_4": {
           "type": "room",
           "settings": {
-            "title": "Staircase & foyer",
-            "tag": "Staircase & Foyer"
+            "title": "Kitchen Island",
+            "handle": "kitchen-island-lighting",
+            "asset": "Il_PL_001_02_Use_Case.jpg",
+            "tag": "Curated pick",
+            "text": "Focused light with sculptural shapes, made for islands and breakfast counters."
           }
         },
         "room_5": {
           "type": "room",
           "settings": {
-            "title": "Kitchen island",
-            "tag": "Kitchen Island"
+            "title": "Staircase & Foyer",
+            "handle": "staircase-foyer-lighting",
+            "asset": "Il_CH_012_03_Wide_Use_Case.jpg",
+            "tag": "Curated pick",
+            "text": "Cascading pieces that make a first impression in double-height foyers and duplexes."
+          }
+        },
+        "room_6": {
+          "type": "room",
+          "settings": {
+            "title": "Vanity & Bath",
+            "handle": "vanity-bathroom-lighting",
+            "asset": "Il_WL_006_03_Wide_Use_Case.jpg",
+            "tag": "Curated pick",
+            "text": "Clear, flattering light for powder rooms and ensuite vanities."
           }
         }
       },
@@ -390,40 +328,8 @@
         "room_2",
         "room_3",
         "room_4",
-        "room_5"
-      ]
-    },
-    "stats": {
-      "type": "stats",
-      "settings": {},
-      "blocks": {
-        "stat_1": {
-          "type": "stat",
-          "settings": {
-            "source": "all_products",
-            "label": "Designs in the collection"
-          }
-        },
-        "stat_2": {
-          "type": "stat",
-          "settings": {
-            "source": "tag",
-            "match": "3-in-1 CCT",
-            "label": "Fixtures with 3-in-1 colour temperature"
-          }
-        },
-        "stat_3": {
-          "type": "stat",
-          "settings": {
-            "source": "product_types",
-            "label": "Categories, from chandeliers to fandeliers"
-          }
-        }
-      },
-      "block_order": [
-        "stat_1",
-        "stat_2",
-        "stat_3"
+        "room_5",
+        "room_6"
       ]
     },
     "showroom": {
@@ -432,27 +338,102 @@
         "fallback_image": "illume-room-foyer.jpg",
         "kicker": "The Pune showroom",
         "heading": "See it in person",
-        "text": "<p>Visit our Budhwar Peth showroom to see the collection up close.</p>",
+        "text": "<p>Visit our Budhwar Peth showroom to see the collection up close, or send us a product or project enquiry.</p>",
         "bullets": "",
-        "button_label": "Book a visit on WhatsApp",
-        "button_whatsapp": true
+        "button_label": "Contact us",
+        "button_whatsapp": false,
+        "button_link": "shopify://pages/contact"
       }
+    },
+    "elevate": {
+      "type": "elevate",
+      "settings": {
+        "alt_bg": false,
+        "kicker": "Our philosophy",
+        "heading": "Designed to Elevate",
+        "text": "<p>At Illume & Co., we believe lighting is more than a functional necessity. It has the power to transform spaces, enrich everyday living and enhance the way we experience the world around us.</p><p>\u201cDesigned to Elevate\u201d embodies our philosophy of bringing together aesthetics, functionality and emotion through thoughtfully curated lighting.</p><p>Every light is an opportunity to elevate your space, your living, your experiences and ultimately, your life.</p>",
+        "button_label": "Read our story",
+        "button_link": "shopify://pages/about-us"
+      },
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Elevate your space",
+            "text": "Transform interiors through thoughtfully curated lighting."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Elevate your living",
+            "text": "Bring elegance and comfort to everyday moments."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Elevate your experience",
+            "text": "Create atmospheres that influence mood, emotion and ambience."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "title": "Elevate your life",
+            "text": "Make everyday living feel extraordinary."
+          }
+        },
+        "u1": {
+          "type": "usp",
+          "settings": {
+            "icon": "spark",
+            "title": "15+ Years of Lighting Expertise"
+          }
+        },
+        "u2": {
+          "type": "usp",
+          "settings": {
+            "icon": "user",
+            "title": "Expert Lighting Consultation"
+          }
+        },
+        "u3": {
+          "type": "usp",
+          "settings": {
+            "icon": "bulb",
+            "title": "Complete Lighting Solutions"
+          }
+        },
+        "u4": {
+          "type": "usp",
+          "settings": {
+            "icon": "shield",
+            "title": "Trusted by Architects & Interior Designers"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ]
     }
   },
   "order": [
     "hero",
-    "marquee",
-    "intro",
+    "elevate",
     "categories",
     "featured",
     "lumen",
-    "orbit",
     "rooms",
-    "stats",
     "architects",
     "clients",
-    "story",
-    "showroom",
-    "enquire"
+    "showroom"
   ]
 }
