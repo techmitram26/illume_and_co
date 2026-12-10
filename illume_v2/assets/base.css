@@ -1213,3 +1213,17 @@ body { font-size: 16px; }
 .template-index .header--transparent:not(.is-scrolled) .header__logo-dark { opacity: 0; }
 .template-index .header--transparent:not(.is-scrolled) .header__logo-light { opacity: 1; }
 .header__logo .logo-img--svg { height: auto; max-height: 56px; }
+
+/* ---- Quick filters: room and budget ---- */
+.quick-filters { display: grid; gap: 12px; margin: 4px 0 26px; }
+.quick-filters__row { display: flex; align-items: center; gap: 16px; }
+.quick-filters__label { flex: 0 0 64px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.quick-filters__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line-strong, var(--line)); font-size: 13px; color: var(--ink); background: #fff; transition: border-color .3s, background .3s, color .3s; white-space: nowrap; }
+.chip:hover { border-color: var(--accent); }
+.chip.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+@media (max-width: 749px) {
+  .quick-filters__row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .quick-filters__chips { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--gutter, 20px)); padding-bottom: 4px; scrollbar-width: none; }
+  .quick-filters__chips::-webkit-scrollbar { display: none; }
+}
