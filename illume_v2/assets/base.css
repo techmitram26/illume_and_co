@@ -1231,3 +1231,9 @@ body { font-size: 16px; }
 .header .mega { color: var(--ink); }
 .header .mega a, .header .mega .mega__heading { color: var(--ink); }
 .header .mega a:hover { color: var(--accent, #C5A77D); }
+/* Filter rows inside the filter drawer */
+.filter-drawer .quick-filters { gap: 22px; margin: 0 0 22px; padding-bottom: 22px; border-bottom: 1px solid var(--line, rgba(70,55,47,.12)); }
+.filter-drawer .quick-filters__row { flex-direction: column; align-items: flex-start; gap: 10px; }
+.filter-drawer .quick-filters__label { flex: none; }
+.filter-drawer .quick-filters__chips { flex-wrap: wrap; overflow: visible; width: auto; gap: 6px; }
+.filter-drawer .chip { font-size: 12px; padding: 6px 12px; }
